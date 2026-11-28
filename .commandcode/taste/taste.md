@@ -1,0 +1,2 @@
+- Prefers laptop-first layouts that maximize the primary interactive area rather than prioritizing phone responsiveness. Confidence: 0.9
+- Prefers concise, direct action-button labels that accurately preview the actions the player will see (rather than abstract or inconsistent wording). Confidence: 0.9

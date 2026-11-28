@@ -1,0 +1,126 @@
+import { useState } from 'react'
+import { useAuth } from './story/useAuth'
+import { useStory } from './story/useStory'
+import { isSupabaseConfigured } from './lib/supabase'
+import Auth from './components/Auth'
+import Editor from './components/Editor'
+import Player from './components/Player'
+import './App.css'
+
+const statusLabels = {
+  loading: 'Cargando…',
+  idle: 'Listo',
+  dirty: 'Cambios sin guardar',
+  saving: 'Guardando…',
+  saved: 'Guardado',
+  error: 'Error al guardar',
+}
+
+export default function App() {
+  const [mode, setMode] = useState('play')
+  const [showAuth, setShowAuth] = useState(false)
+  const { user, loading: authLoading, signIn, signOut } = useAuth()
+  const { story, update, status, error, updatedAt, saveNow, reload, loadCount } = useStory(Boolean(user))
+
+  const handleSignIn = async (email, password) => {
+    await signIn(email, password)
+    setShowAuth(false)
+  }
+
+  const statusText =
+    status === 'saved' && updatedAt
+      ? `Guardado ${new Date(updatedAt).toLocaleTimeString()}`
+      : (statusLabels[status] ?? status)
+
+  return (
+    <div className={`app ${mode === 'edit' ? 'app--editing' : ''}`}>
+      <header className="app__header">
+        <div className="app__brand">
+          <span className="app__mark" aria-hidden="true">
+            ◆
+          </span>
+          <div>
+            <h1>{story.title}</h1>
+            <p className={`app__status app__status--${status}`}>{statusText}</p>
+          </div>
+        </div>
+
+        <nav className="app__modes">
+          <button
+            type="button"
+            className={mode === 'play' ? 'is-active' : ''}
+            onClick={() => setMode('play')}
+          >
+            Jugar
+          </button>
+          <button
+            type="button"
+            className={mode === 'edit' ? 'is-active' : ''}
+            onClick={() => setMode('edit')}
+          >
+            Editar
+          </button>
+        </nav>
+
+        <div className="app__session">
+          {user ? (
+            <>
+              <span>{user.email}</span>
+              <button type="button" className="button button--small" onClick={signOut}>
+                Salir
+              </button>
+            </>
+          ) : (
+            <>
+              <span>{authLoading ? 'Comprobando sesión…' : 'Sesión: invitado'}</span>
+              {!authLoading && (
+                <button
+                  type="button"
+                  className="button button--small"
+                  onClick={() => setShowAuth(true)}
+                >
+                  Iniciar sesión
+                </button>
+              )}
+            </>
+          )}
+        </div>
+      </header>
+
+      {error && <p className="app__banner">{error}</p>}
+
+      {mode === 'play' ? (
+        status === 'loading' && loadCount === 0 ? (
+          <div className="player__boot">Cargando historia…</div>
+        ) : (
+          <Player key={loadCount} story={story} />
+        )
+      ) : (
+        <Editor
+          story={story}
+          update={update}
+          onSave={saveNow}
+          onReload={reload}
+          canSave={Boolean(user)}
+        />
+      )}
+
+      {showAuth && !user && (
+        <div
+          className="confirm"
+          role="presentation"
+          onClick={(event) => {
+            if (event.target === event.currentTarget) setShowAuth(false)
+          }}
+        >
+          <div className="confirm__box confirm__box--auth">
+            <Auth onSignIn={handleSignIn} configured={isSupabaseConfigured} />
+            <button type="button" className="button" onClick={() => setShowAuth(false)}>
+              Cerrar
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}

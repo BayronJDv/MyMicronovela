@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Shell(pnpm:*)",
+      "Shell(agent-browser:*)",
+      "Shell(micronovela:progress:*)",
+      "Shell(sh cat /home/morfeo/Micronovelav2/.env.local)",
+      "Shell(agent-browser --session micronova-test eval fetch('https://ieawxpznyzukptbjvtiz.supabase.co/rest/v1/stories?id=eq.main&select=data',{headers:{apikey:'sb_publishable_xzQWIST3HGzDgR-HAJJTXA_DLnQzoT6'}}).then(r=>r.json()).then(j=>{const s=j[0].data;const scenes=Array.isArray(s.scenes)?s.scenes:Object.values(s.scenes);return JSON.stringify(scenes.flatMap(sc=>(sc.choices||[]).map(c=>({scene:sc.id,label:c.label,notes:c.notes||[]}))))}))",
+      "Shell(agent-browser --session micronova-test eval fetch('https://ieawxpznyzukptbjvtiz.supabase.co/rest/v1/stories?id=eq.main&select=data',{headers:{apikey:'sb_publishable_xzQWIST3HGzDgR-HAJJTXA_DLnQzoT6'}}).then(r=>r.json()).then(j=>{const s=j[0].data;const scenes=Array.isArray(s.scenes)?s.scenes:Object.values(s.scenes);return JSON.stringify({start:s.startNode,links:scenes.flatMap(sc=>(sc.choices||[]).map(c=>({from:sc.id,label:c.label,to:c.target||(c.outcomes||[]).map(o=>o.target)})))})}))",
+      "Shell(cmd:*)",
+      "mcp__supabase__search_docs",
+      "mcp__supabase__list_projects",
+      "mcp__supabase__list_tables",
+      "mcp__supabase__execute_sql",
+      "Shell(grep:*)",
+      "Shell(node /tmp/commandcode-1000/-home-morfeo-Micronovelav2/d912326f-a3af-40da-8181-2353ecef31ad/scratchpad/verify-story.mjs)",
+      "Shell(node --input-type=module -e \" import { readFileSync } from 'node:fs' import { normalizeStory, serializeStory } from '/home/morfeo/Micronovelav2/src/story/schema.js' const env = Object.fromEntries(readFileSync('/home/morfeo/Micronovelav2/.env','utf8').split(/\\r?\\n/).filter(l=>l.includes('=')).map(l=>{const i=l.indexOf('=');return [l.slice(0,i).trim(), l.slice(i+1).trim().replace(/^[\\\"']|[\\\"']$/g,'')]})) const res = await fetch(env.VITE_SUPABASE_URL+'/rest/v1/stories?id=eq.main&select=data',{headers:{apikey:env.VITE_SUPABASE_ANON_KEY,Authorization:'Bearer '+env.VITE_SUPABASE_ANON_KEY}}) const rows = await res.json() const remote = serializeStory(normalizeStory(rows[0].data)) const local = serializeStory(normalizeStory(JSON.parse(readFileSync('/home/morfeo/Micronovelav2/src/story/demo-story.json','utf8')))) const a = JSON.stringify(remote), b = JSON.stringify(local) console.log('len remote', a.length, 'len local', b.length) let i=0; while(i<Math.min(a.length,b.length)&&a[i]===b[i]) i++ console.log('primera diferencia en', i) console.log('REMOTE:', a.slice(Math.max(0,i-120), i+160)) console.log('LOCAL :', b.slice(Math.max(0,i-120), i+160)) \")"
+    ],
+    "deny": [],
+    "defaultMode": "default"
+  }
+}

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700">
+  <defs>
+    <linearGradient id="cuevaFondo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#160f2b" />
+      <stop offset="60%" stop-color="#241a44" />
+      <stop offset="100%" stop-color="#0c0818" />
+    </linearGradient>
+    <linearGradient id="cuevaHaz" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8ce8ff" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#8ce8ff" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="700" fill="url(#cuevaFondo)" />
+  <path d="M420 0 L560 0 L700 700 L360 700 Z" fill="url(#cuevaHaz)" />
+  <g fill="#0d0819">
+    <path d="M0 700 L0 300 Q 200 180 400 300 L470 700 Z" />
+    <path d="M1200 700 L1200 260 Q 1000 140 800 270 L730 700 Z" />
+  </g>
+  <path d="M0 700 Q 300 640 600 680 T 1200 660 L1200 700 L0 700 Z" fill="#070411" />
+  <g fill="#7ad7ff" opacity="0.5">
+    <circle cx="520" cy="120" r="3" />
+    <circle cx="610" cy="260" r="2.5" />
+    <circle cx="680" cy="420" r="2" />
+    <circle cx="470" cy="330" r="2" />
+  </g>
+</svg>

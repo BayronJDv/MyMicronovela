@@ -1,0 +1,30 @@
+{
+  "mcpServers": {
+    "supabase": {
+      "transport": "http",
+      "enabled": true,
+      "url": "https://mcp.supabase.com/mcp",
+      "oauth": {
+        "authorizationUrl": "https://api.supabase.com/v1/oauth/authorize",
+        "tokenUrl": "https://api.supabase.com/v1/oauth/token",
+        "clientId": "427b7698-f4a3-4f32-bf97-f312fd88c687",
+        "scopes": [
+          "organizations:read",
+          "projects:read",
+          "projects:write",
+          "database:write",
+          "database:read",
+          "analytics:read",
+          "secrets:read",
+          "edge_functions:read",
+          "edge_functions:write",
+          "environment:read",
+          "environment:write",
+          "storage:read",
+          "storage:write"
+        ],
+        "resource": "https://mcp.supabase.com/mcp"
+      }
+    }
+  }
+}

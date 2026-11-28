@@ -1,0 +1,811 @@
+{
+  "version": 2,
+  "title": "JogoPro",
+  "startNode": "S00",
+  "endNodes": ["F01a", "F01b", "F02", "F03", "F03b"],
+  "positions": {
+    "S00": { "x": 0, "y": 0 },
+    "S01": { "x": 300, "y": 0 },
+    "S02A": { "x": 600, "y": -260 },
+    "S02B": { "x": 600, "y": 0 },
+    "S02C": { "x": 600, "y": 260 },
+    "S04A": { "x": 900, "y": -260 },
+    "S04B": { "x": 900, "y": 0 },
+    "S04C": { "x": 900, "y": 260 },
+    "F01a": { "x": 1200, "y": -350 },
+    "F01b": { "x": 1200, "y": -180 },
+    "F02": { "x": 1200, "y": 0 },
+    "F03": { "x": 1200, "y": 180 },
+    "F03b": { "x": 1200, "y": 350 }
+  },
+  "ui": {
+    "labels": {
+      "continue": "Continuar ▸",
+      "showChoices": "Ver opciones",
+      "back": "Volver",
+      "restart": "Reiniciar historia",
+      "end": "FIN",
+      "sceneEnd": "Fin de la escena",
+      "narrator": "Narrador",
+      "notes": "Apuntes",
+      "showNotes": "Ver apuntes",
+      "hideNotes": "Ocultar apuntes",
+      "noNotes": "Todavía no has anotado nada.",
+      "confirmTitle": "Confirmar decisión",
+      "confirmAccept": "Sí, continuar",
+      "confirmCancel": "Cancelar",
+      "important": "Decisión importante"
+    },
+    "showSceneTitle": true,
+    "showSpeaker": true,
+    "notesOpenByDefault": false,
+    "choicesLayout": "evenly",
+    "confirmDefault": "¿Seguro que quieres tomar esta decisión?"
+  },
+  "variables": [
+    { "name": "res", "initial": 1 },
+    { "name": "conf", "initial": 0 },
+    { "name": "luc", "initial": 0 }
+  ],
+  "scenes": [
+    {
+      "id": "S00",
+      "title": "Prólogo: el reconocimiento",
+      "narrative": [
+        { "speaker": null, "text": "La felicitación llegó por correo interno a las once de la mañana: «Por su trayectoria en la defensa del interés público, el bufete nombra a Gabriel Ferrán socio del año»." },
+        { "speaker": null, "text": "Por la noche, en la cena del bufete, mi tío levantó la copa y dijo la frase que ya era tradición: tercera generación de abogados en esta familia. Tercera generación." },
+        { "speaker": null, "text": "La sala aplaudió. Debería haberme sentido satisfecho." },
+        { "speaker": null, "text": "Pero pensé en Pedro." },
+        { "speaker": null, "text": "Me encerré en el baño de la sala de eventos. Veinte años haciendo justicia con el apellido de otros detrás." },
+        { "speaker": null, "text": "El espejo me devolvió un hombre impecable: traje azul marino, reloj de oro, ninguna mancha visible." },
+        { "speaker": null, "text": "Pedro firmó un informe que nunca escribió. Los registros de aquella prueba antidrogas llevaban mi letra debajo de la suya." },
+        { "speaker": null, "text": "Él perdió el empleo, los ahorros y el nombre. Yo gané esta corbata que ahora me aprieta." },
+        { "speaker": null, "text": "Salí sin despedirme. Caminé sin rumbo hasta que reconocí el letrero: el bar de la calle Cerrada, el de los años de universidad, cuando ser abogado era una idea y no una cuenta de resultados." },
+        { "speaker": null, "text": "Quería un trago, ruido que no me hiciera preguntas y una noche sin responsabilidades." },
+        { "speaker": null, "text": "No llegaba buscando redención. Llegaba buscando olvidar." }
+      ],
+      "visual": [
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null }
+      ],
+      "choices": [
+        {
+          "id": "s00-entrar",
+          "label": "Entrar en el bar",
+          "target": "S01",
+          "important": false,
+          "confirm": null,
+          "notes": [],
+          "effects": [],
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "id": "S01",
+      "title": "El bar",
+      "narrative": [
+        { "speaker": "Alexandre", "text": "¿Gabriel Ferrán? No... no me lo puedo creer." },
+        { "speaker": null, "text": "Un chico de veintitantos años se me planta delante con una sonrisa de fan y una servilleta arrugada en la mano." },
+        { "speaker": "Alexandre", "text": "Alexandre. Estudio Derecho. He leído el caso de las viviendas de Herrera, el del hospital... básicamente todo lo que ha salido de usted." },
+        { "speaker": "Alexandre", "text": "Siempre digo que si llego a la mitad de abogado que es usted, ya me doy por satisfecho." },
+        { "speaker": null, "text": "Me da un poco de vergüenza. Y un poco de algo peor, que no sé nombrar." },
+        { "speaker": "Alexandre", "text": "¿Me deja hacerle una pregunta, solo una? Es para un trabajo." },
+        { "speaker": "Alexandre", "text": "Después de tantos años ejerciendo... ¿qué diría que es lo más importante para un abogado? ¿La justicia, la lealtad o conseguir resultados?" }
+      ],
+      "visual": [
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null }
+      ],
+      "choices": [
+        {
+          "id": "d01-justicia",
+          "label": "La justicia",
+          "target": "S02A",
+          "important": false,
+          "confirm": null,
+          "notes": [],
+          "effects": [{ "variable": "res", "op": "add", "value": 1 }],
+          "outcomes": []
+        },
+        {
+          "id": "d01-lealtad",
+          "label": "La lealtad",
+          "target": "S02B",
+          "important": false,
+          "confirm": null,
+          "notes": [],
+          "effects": [{ "variable": "res", "op": "add", "value": 2 }],
+          "outcomes": []
+        },
+        {
+          "id": "d01-resultados",
+          "label": "Conseguir resultados",
+          "target": "S02C",
+          "important": false,
+          "confirm": null,
+          "notes": [],
+          "effects": [{ "variable": "res", "op": "add", "value": 2 }],
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "id": "S02A",
+      "title": "El reencuentro · La justicia",
+      "narrative": [
+        { "speaker": "Pedro", "text": "Qué curioso escuchar eso de ti." },
+        { "speaker": null, "text": "La voz llega desde la mesa del rincón. Amarga, pausada, sin prisa por herir. Con prisa, en cambio, por clavar." },
+        { "speaker": "Gabriel", "text": "¿... Pedro?" },
+        { "speaker": "Pedro", "text": "Cuánto tiempo, Gabriel. O debería decir... consejero Ferrán." },
+        { "speaker": "Alexandre", "text": "¿Se conocen?" },
+        { "speaker": "Gabriel", "text": "Trabajamos juntos. Hace años." },
+        { "speaker": "Pedro", "text": "Juntos. Sí. La palabra se nos queda corta, ¿no?" },
+        { "speaker": null, "text": "Pedro gira la copa sobre la mesa sin beber. Alexandre mira la mesa, a mí y otra vez la mesa." },
+        { "speaker": "Gabriel", "text": "Quédate, Alexandre. Es una conversación que le debo a alguien." },
+        { "speaker": null, "text": "Pedro sonríe con la mitad de la cara." },
+        { "speaker": "Pedro", "text": "¿Te acuerdas de las tardes en el bufete? Los dos con becas de miseria, soñando con juicios que no existían. Yo ordenaba tus carpetas, Gabriel. Llegué a saber dónde estabas antes que tu secretaria." },
+        { "speaker": null, "text": "Pedro habla del bufete como quien habla de un país que ya no existe." },
+        { "speaker": "Pedro", "text": "Tú tenías un don. Lo digo en serio. Cuando hablabas del interés público, hasta yo te creía." },
+        { "speaker": null, "text": "Alexandre, que ha entendido todo menos lo que importa, intenta romper el hielo." },
+        { "speaker": "Alexandre", "text": "¿Otra ronda? Yo invito la siguiente." }
+      ],
+      "visual": [
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null }
+      ],
+      "choices": [
+        {
+          "id": "d02-otra-copa",
+          "label": "Pedir otra copa",
+          "target": "S04A",
+          "important": false,
+          "confirm": null,
+          "notes": [],
+          "effects": [
+            { "variable": "res", "op": "add", "value": 2 },
+            { "variable": "luc", "op": "set", "value": 0 }
+          ],
+          "outcomes": []
+        },
+        {
+          "id": "d02-dejar-copa",
+          "label": "Dejar la copa y escuchar",
+          "target": "S04B",
+          "important": false,
+          "confirm": null,
+          "notes": [],
+          "effects": [
+            { "variable": "conf", "op": "add", "value": 1 },
+            { "variable": "luc", "op": "add", "value": 1 }
+          ],
+          "outcomes": []
+        },
+        {
+          "id": "d02-invitar",
+          "label": "Invitar a Pedro",
+          "target": "S04C",
+          "important": false,
+          "confirm": null,
+          "notes": [],
+          "effects": [
+            { "variable": "res", "op": "add", "value": 1 },
+            { "variable": "conf", "op": "add", "value": 1 }
+          ],
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "id": "S02B",
+      "title": "El reencuentro · La lealtad",
+      "narrative": [
+        { "speaker": "Pedro", "text": "Supongo que algunos compañeros no cuentan dentro de esa lealtad." },
+        { "speaker": null, "text": "La voz llega desde la mesa del rincón. Amarga, pausada, sin prisa por herir. Con prisa, en cambio, por clavar." },
+        { "speaker": "Gabriel", "text": "¿... Pedro?" },
+        { "speaker": "Pedro", "text": "Cuánto tiempo, Gabriel. O debería decir... consejero Ferrán." },
+        { "speaker": "Alexandre", "text": "¿Se conocen?" },
+        { "speaker": "Gabriel", "text": "Trabajamos juntos. Hace años." },
+        { "speaker": "Pedro", "text": "Juntos. Sí. La palabra se nos queda corta, ¿no?" },
+        { "speaker": null, "text": "Pedro gira la copa sobre la mesa sin beber. Alexandre mira la mesa, a mí y otra vez la mesa." },
+        { "speaker": "Gabriel", "text": "Quédate, Alexandre. Es una conversación que le debo a alguien." },
+        { "speaker": null, "text": "Pedro sonríe con la mitad de la cara." },
+        { "speaker": "Pedro", "text": "¿Te acuerdas de las tardes en el bufete? Los dos con becas de miseria, soñando con juicios que no existían. Yo ordenaba tus carpetas, Gabriel. Llegué a saber dónde estabas antes que tu secretaria." },
+        { "speaker": null, "text": "Pedro habla del bufete como quien habla de un país que ya no existe." },
+        { "speaker": "Pedro", "text": "Tú tenías un don. Lo digo en serio. Cuando hablabas del interés público, hasta yo te creía." },
+        { "speaker": null, "text": "Alexandre, que ha entendido todo menos lo que importa, intenta romper el hielo." },
+        { "speaker": "Alexandre", "text": "¿Otra ronda? Yo invito la siguiente." }
+      ],
+      "visual": [
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null }
+      ],
+      "choices": [
+        {
+          "id": "d02-otra-copa",
+          "label": "Pedir otra copa",
+          "target": "S04A",
+          "important": false,
+          "confirm": null,
+          "notes": [],
+          "effects": [
+            { "variable": "res", "op": "add", "value": 2 },
+            { "variable": "luc", "op": "set", "value": 0 }
+          ],
+          "outcomes": []
+        },
+        {
+          "id": "d02-dejar-copa",
+          "label": "Dejar la copa y escuchar",
+          "target": "S04B",
+          "important": false,
+          "confirm": null,
+          "notes": [],
+          "effects": [
+            { "variable": "conf", "op": "add", "value": 1 },
+            { "variable": "luc", "op": "add", "value": 1 }
+          ],
+          "outcomes": []
+        },
+        {
+          "id": "d02-invitar",
+          "label": "Invitar a Pedro",
+          "target": "S04C",
+          "important": false,
+          "confirm": null,
+          "notes": [],
+          "effects": [
+            { "variable": "res", "op": "add", "value": 1 },
+            { "variable": "conf", "op": "add", "value": 1 }
+          ],
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "id": "S02C",
+      "title": "El reencuentro · Los resultados",
+      "narrative": [
+        { "speaker": "Pedro", "text": "Entonces supongo que lo mío fue un resultado necesario." },
+        { "speaker": null, "text": "La voz llega desde la mesa del rincón. Amarga, pausada, sin prisa por herir. Con prisa, en cambio, por clavar." },
+        { "speaker": "Gabriel", "text": "¿... Pedro?" },
+        { "speaker": "Pedro", "text": "Cuánto tiempo, Gabriel. O debería decir... consejero Ferrán." },
+        { "speaker": "Alexandre", "text": "¿Se conocen?" },
+        { "speaker": "Gabriel", "text": "Trabajamos juntos. Hace años." },
+        { "speaker": "Pedro", "text": "Juntos. Sí. La palabra se nos queda corta, ¿no?" },
+        { "speaker": null, "text": "Pedro gira la copa sobre la mesa sin beber. Alexandre mira la mesa, a mí y otra vez la mesa." },
+        { "speaker": "Gabriel", "text": "Quédate, Alexandre. Es una conversación que le debo a alguien." },
+        { "speaker": null, "text": "Pedro sonríe con la mitad de la cara." },
+        { "speaker": "Pedro", "text": "¿Te acuerdas de las tardes en el bufete? Los dos con becas de miseria, soñando con juicios que no existían. Yo ordenaba tus carpetas, Gabriel. Llegué a saber dónde estabas antes que tu secretaria." },
+        { "speaker": null, "text": "Pedro habla del bufete como quien habla de un país que ya no existe." },
+        { "speaker": "Pedro", "text": "Tú tenías un don. Lo digo en serio. Cuando hablabas del interés público, hasta yo te creía." },
+        { "speaker": "Pedro", "text": "Qué ironía, ¿eh? A mí ya no me impresiona tu currículum. Yo sé exactamente lo que costó." },
+        { "speaker": null, "text": "Alexandre, que ha entendido todo menos lo que importa, intenta romper el hielo." },
+        { "speaker": "Alexandre", "text": "¿Otra ronda? Yo invito la siguiente." }
+      ],
+      "visual": [
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null }
+      ],
+      "choices": [
+        {
+          "id": "d02-otra-copa",
+          "label": "Pedir otra copa",
+          "target": "S04A",
+          "important": false,
+          "confirm": null,
+          "notes": [],
+          "effects": [
+            { "variable": "res", "op": "add", "value": 2 },
+            { "variable": "luc", "op": "set", "value": 0 }
+          ],
+          "outcomes": []
+        },
+        {
+          "id": "d02-dejar-copa",
+          "label": "Dejar la copa y escuchar",
+          "target": "S04B",
+          "important": false,
+          "confirm": null,
+          "notes": [],
+          "effects": [
+            { "variable": "conf", "op": "add", "value": 1 },
+            { "variable": "luc", "op": "add", "value": 1 }
+          ],
+          "outcomes": []
+        },
+        {
+          "id": "d02-invitar",
+          "label": "Invitar a Pedro",
+          "target": "S04C",
+          "important": false,
+          "confirm": null,
+          "notes": [],
+          "effects": [
+            { "variable": "res", "op": "add", "value": 1 },
+            { "variable": "conf", "op": "add", "value": 1 }
+          ],
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "id": "S04A",
+      "title": "La verdad tiene un precio · Otra copa",
+      "narrative": [
+        { "speaker": null, "text": "Alexandre se levanta con su vaso a medio terminar y una excusa que nadie le cree." },
+        { "speaker": "Pedro", "text": "Se te da bien esto, ¿sabes? Empezar conversaciones nuevas cuando las viejas se ponen incómodas." },
+        { "speaker": "Pedro", "text": "Y esa copa nueva que ni has tocado. Dime, ¿bebes por elegancia o por costumbre?" },
+        { "speaker": "Pedro", "text": "Me quedé sin ahorros en el segundo año. Sabía que había una lista negra, pero hice las cuentas: si no encontraba nada en seis meses, la hipoteca ganaba." },
+        { "speaker": "Pedro", "text": "Ningún despacho de la ciudad me contrató. Ninguno de la siguiente, tampoco. ¿Sabes lo que es hacer números en un supermercado para ver si te llega para la cena? Yo cenaba con jueces, Gabriel." },
+        { "speaker": "Pedro", "text": "Mi mujer aguantó lo que pudo. Mi hija aprendió a decir que su padre estaba entre proyectos. Los niños lo aprenden rápido." },
+        { "speaker": "Pedro", "text": "Y tú dando discursos. Causas sociales. Becas. Hasta saliste en el periódico defendiendo a un tipo al que despidieron con un expediente trucado. Me lo enseñó mi sobrina. Me reí. No sé si me reí." },
+        { "speaker": null, "text": "Pedro se inclina hacia mí. El bar está casi vacío; la lámpara sobre la mesa suelta un círculo de luz que ya no alcanza para los dos." },
+        { "speaker": "Pedro", "text": "Gabriel, tú siempre has sabido defenderte con palabras. Dime algo... ¿alguna vez te has preguntado qué habría pasado si hubieras dicho la verdad?" },
+        { "speaker": null, "text": "Ahí lo entendí. Pedro sabía. No sospechaba: sabía. Y esta noche, por algún motivo que quizá tampoco él entiende, ha decidido jugársela." }
+      ],
+      "visual": [
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null }
+      ],
+      "choices": [
+        {
+          "id": "d03-admitir",
+          "label": "Admitir la culpa",
+          "target": "F01b",
+          "important": true,
+          "confirm": "Una vez dicho, no hay vuelta atrás. ¿Seguro?",
+          "notes": [],
+          "effects": [],
+          "outcomes": [
+            {
+              "condition": {
+                "mode": "all",
+                "rules": [
+                  { "variable": "conf", "op": ">=", "value": 1 },
+                  { "variable": "luc", "op": ">=", "value": 1 }
+                ]
+              },
+              "target": "F01a"
+            }
+          ]
+        },
+        {
+          "id": "d03-negar",
+          "label": "Negar los hechos",
+          "target": "F03",
+          "important": true,
+          "confirm": "Negarlo también dice algo de ti. ¿Seguro?",
+          "notes": [],
+          "effects": [],
+          "outcomes": [
+            {
+              "condition": {
+                "mode": "all",
+                "rules": [{ "variable": "res", "op": ">=", "value": 4 }]
+              },
+              "target": "F02"
+            }
+          ]
+        },
+        {
+          "id": "d03-ofrecer",
+          "label": "Ofrecer dinero a Pedro",
+          "target": "F03",
+          "important": true,
+          "confirm": "Un cheque también es una respuesta. ¿Seguro?",
+          "notes": [],
+          "effects": [],
+          "outcomes": [
+            {
+              "condition": {
+                "mode": "all",
+                "rules": [{ "variable": "res", "op": ">=", "value": 5 }]
+              },
+              "target": "F03b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S04B",
+      "title": "La verdad tiene un precio · Escuchar",
+      "narrative": [
+        { "speaker": null, "text": "Alexandre se levanta con su vaso a medio terminar y una excusa que nadie le cree." },
+        { "speaker": "Pedro", "text": "Me quedé sin ahorros en el segundo año. Sabía que había una lista negra, pero hice las cuentas: si no encontraba nada en seis meses, la hipoteca ganaba." },
+        { "speaker": "Pedro", "text": "Ningún despacho de la ciudad me contrató. Ninguno de la siguiente, tampoco. ¿Sabes lo que es hacer números en un supermercado para ver si te llega para la cena? Yo cenaba con jueces, Gabriel." },
+        { "speaker": "Pedro", "text": "Mi mujer aguantó lo que pudo. Mi hija aprendió a decir que su padre estaba entre proyectos. Los niños lo aprenden rápido." },
+        { "speaker": "Pedro", "text": "Y tú dando discursos. Causas sociales. Becas. Hasta saliste en el periódico defendiendo a un tipo al que despidieron con un expediente trucado. Me lo enseñó mi sobrina. Me reí. No sé si me reí." },
+        { "speaker": null, "text": "Pedro se inclina hacia mí. El bar está casi vacío; la lámpara sobre la mesa suelta un círculo de luz que ya no alcanza para los dos." },
+        { "speaker": "Pedro", "text": "Gabriel, tú siempre has sabido defenderte con palabras. Dime algo... ¿alguna vez te has preguntado qué habría pasado si hubieras dicho la verdad?" },
+        { "speaker": null, "text": "Ahí lo entendí. Pedro sabía. No sospechaba: sabía. Y esta noche, por algún motivo que quizá tampoco él entiende, ha decidido jugársela." }
+      ],
+      "visual": [
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null }
+      ],
+      "choices": [
+        {
+          "id": "d03-admitir",
+          "label": "Admitir la culpa",
+          "target": "F01b",
+          "important": true,
+          "confirm": "Una vez dicho, no hay vuelta atrás. ¿Seguro?",
+          "notes": [],
+          "effects": [],
+          "outcomes": [
+            {
+              "condition": {
+                "mode": "all",
+                "rules": [
+                  { "variable": "conf", "op": ">=", "value": 1 },
+                  { "variable": "luc", "op": ">=", "value": 1 }
+                ]
+              },
+              "target": "F01a"
+            }
+          ]
+        },
+        {
+          "id": "d03-negar",
+          "label": "Negar los hechos",
+          "target": "F03",
+          "important": true,
+          "confirm": "Negarlo también dice algo de ti. ¿Seguro?",
+          "notes": [],
+          "effects": [],
+          "outcomes": [
+            {
+              "condition": {
+                "mode": "all",
+                "rules": [{ "variable": "res", "op": ">=", "value": 4 }]
+              },
+              "target": "F02"
+            }
+          ]
+        },
+        {
+          "id": "d03-ofrecer",
+          "label": "Ofrecer dinero a Pedro",
+          "target": "F03",
+          "important": true,
+          "confirm": "Un cheque también es una respuesta. ¿Seguro?",
+          "notes": [],
+          "effects": [],
+          "outcomes": [
+            {
+              "condition": {
+                "mode": "all",
+                "rules": [{ "variable": "res", "op": ">=", "value": 5 }]
+              },
+              "target": "F03b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S04C",
+      "title": "La verdad tiene un precio · Invitar",
+      "narrative": [
+        { "speaker": null, "text": "Alexandre se levanta con su vaso a medio terminar y una excusa que nadie le cree." },
+        { "speaker": "Pedro", "text": "¿Te acuerdas de la despedida de Marta? Tú también sabías reírte entonces. Casi parecía otra persona." },
+        { "speaker": "Pedro", "text": "Y esa copa nueva que ni has tocado. Dime, ¿bebes por elegancia o por costumbre?" },
+        { "speaker": "Pedro", "text": "Me quedé sin ahorros en el segundo año. Sabía que había una lista negra, pero hice las cuentas: si no encontraba nada en seis meses, la hipoteca ganaba." },
+        { "speaker": "Pedro", "text": "Ningún despacho de la ciudad me contrató. Ninguno de la siguiente, tampoco. ¿Sabes lo que es hacer números en un supermercado para ver si te llega para la cena? Yo cenaba con jueces, Gabriel." },
+        { "speaker": "Pedro", "text": "Mi mujer aguantó lo que pudo. Mi hija aprendió a decir que su padre estaba entre proyectos. Los niños lo aprenden rápido." },
+        { "speaker": "Pedro", "text": "Y tú dando discursos. Causas sociales. Becas. Hasta saliste en el periódico defendiendo a un tipo al que despidieron con un expediente trucado. Me lo enseñó mi sobrina. Me reí. No sé si me reí." },
+        { "speaker": null, "text": "Pedro se inclina hacia mí. El bar está casi vacío; la lámpara sobre la mesa suelta un círculo de luz que ya no alcanza para los dos." },
+        { "speaker": "Pedro", "text": "Gabriel, tú siempre has sabido defenderte con palabras. Dime algo... ¿alguna vez te has preguntado qué habría pasado si hubieras dicho la verdad?" },
+        { "speaker": null, "text": "Ahí lo entendí. Pedro sabía. No sospechaba: sabía. Y esta noche, por algún motivo que quizá tampoco él entiende, ha decidido jugársela." }
+      ],
+      "visual": [
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null }
+      ],
+      "choices": [
+        {
+          "id": "d03-admitir",
+          "label": "Admitir la culpa",
+          "target": "F01b",
+          "important": true,
+          "confirm": "Una vez dicho, no hay vuelta atrás. ¿Seguro?",
+          "notes": [],
+          "effects": [],
+          "outcomes": [
+            {
+              "condition": {
+                "mode": "all",
+                "rules": [
+                  { "variable": "conf", "op": ">=", "value": 1 },
+                  { "variable": "luc", "op": ">=", "value": 1 }
+                ]
+              },
+              "target": "F01a"
+            }
+          ]
+        },
+        {
+          "id": "d03-negar",
+          "label": "Negar los hechos",
+          "target": "F03",
+          "important": true,
+          "confirm": "Negarlo también dice algo de ti. ¿Seguro?",
+          "notes": [],
+          "effects": [],
+          "outcomes": [
+            {
+              "condition": {
+                "mode": "all",
+                "rules": [{ "variable": "res", "op": ">=", "value": 4 }]
+              },
+              "target": "F02"
+            }
+          ]
+        },
+        {
+          "id": "d03-ofrecer",
+          "label": "Ofrecer dinero a Pedro",
+          "target": "F03",
+          "important": true,
+          "confirm": "Un cheque también es una respuesta. ¿Seguro?",
+          "notes": [],
+          "effects": [],
+          "outcomes": [
+            {
+              "condition": {
+                "mode": "all",
+                "rules": [{ "variable": "res", "op": ">=", "value": 5 }]
+              },
+              "target": "F03b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F01a",
+      "title": "La verdad y la redención",
+      "narrative": [
+        { "speaker": "Gabriel", "text": "Sí. Todas las noches. Pedro... los registros de aquella prueba los alteré yo. El informe que firmaste lo escribí yo." },
+        { "speaker": "Gabriel", "text": "No tengo ninguna excusa. Sé que no puedo devolverte lo que perdiste, pero puedo dejar de esconder lo que hice." },
+        { "speaker": null, "text": "Dije lo que llevaba veinte años ensayando frente al espejo de un baño. Sin la presión familiar, sin las ambiciones de un chico de veintiséis años con miedo a ser nadie. Nada de eso era un argumento. Era solo la explicación de un cobarde." },
+        { "speaker": "Pedro", "text": "¿Y ahora qué? ¿Se supone que tengo que decirte que todo está bien?" },
+        { "speaker": "Gabriel", "text": "No. Se supone que dejo de mentirte. Lo demás no te corresponde a ti arreglarlo." },
+        { "speaker": null, "text": "Le dije que el bufete conserva copias de los registros originales, que mañana mismo lo comunicaría al colegio y a la fiscalía. Con mi firma y sin abogados de por medio." },
+        { "speaker": "Pedro", "text": "Veinte años, Gabriel. Vas a destrozar veinte años de tu vida por una noche de bar." },
+        { "speaker": "Gabriel", "text": "Vosotros destruisteis veinte años de la vuestra por mi miedo. Al menos esta parte es mía." },
+        { "speaker": null, "text": "No nos abrazamos. Pedro pagó su ronda, la mía también, y se marchó a casa, que aún existe." },
+        { "speaker": null, "text": "Yo me quedé hasta el amanecer, escribiendo la carta que empezaría a devolverme a mí mismo." },
+        { "speaker": null, "text": "La verdad no compró su perdón. Compró algo más pequeño y más difícil: dejar de ser dos personas." },
+        { "speaker": null, "text": "La verdad y la redención." }
+      ],
+      "visual": [
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null }
+      ],
+      "choices": []
+    },
+    {
+      "id": "F01b",
+      "title": "La verdad a destiempo",
+      "narrative": [
+        { "speaker": "Gabriel", "text": "Sí. Lo he preguntado. Todas las noches. Aquella prueba la alteré yo, Pedro. El informe lo escribí yo. Perdóname." },
+        { "speaker": null, "text": "Lo solté de golpe, torpe, medio de un tirón. Las palabras salieron como salen las náuseas: aliviando y avergonzando a la vez." },
+        { "speaker": null, "text": "Pedro me miró durante mucho tiempo. Más que sorpresa, había cálculo." },
+        { "speaker": "Pedro", "text": "¿Ahora? ¿Después de veinte años, en un bar, con esa copa sin tocar, me dices esto a mí?" },
+        { "speaker": "Pedro", "text": "No te creo, Gabriel. Y lo peor no es eso. Lo peor es que aunque sea verdad, no me importa. Si lo dijiste para aliviarte, es solo otra cosa que te haces a ti mismo. Si lo dijiste por otra cosa, no quiero saber cuál." },
+        { "speaker": "Gabriel", "text": "Voy a denunciarlo. Mañana mismo, con los registros originales." },
+        { "speaker": "Pedro", "text": "Claro. Y cuando salga en los periódicos, el protagonista volverás a ser tú: el abogado caído que confiesa. Hasta para hundirte, sales en la primera página." },
+        { "speaker": null, "text": "Pedro se fue sin terminar la copa." },
+        { "speaker": null, "text": "Presenté la denuncia al día siguiente. El bufete cayó, el apellido también, y en algún artículo mediocre alguien escribió que actué por remordimiento." },
+        { "speaker": null, "text": "Pedro nunca me llamó." },
+        { "speaker": null, "text": "Hice lo correcto en el peor orden posible: primero me escuché a mí, y después, demasiado tarde, intenté escucharlo a él. La verdad llegó, pero sin nadie al otro lado para recibirla." },
+        { "speaker": null, "text": "La verdad a destiempo." }
+      ],
+      "visual": [
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null }
+      ],
+      "choices": []
+    },
+    {
+      "id": "F02",
+      "title": "El último argumento",
+      "narrative": [
+        { "speaker": "Gabriel", "text": "No puedes responsabilizarme de todo lo que te ha pasado. Yo también tuve que tomar decisiones difíciles. El informe no era tuyo por casualidad, Pedro: tu firma era la más conveniente para el despacho. No me culpes de aritmética." },
+        { "speaker": "Pedro", "text": "La más conveniente." },
+        { "speaker": null, "text": "Pedro repitió mi frase en voz baja, como quien prueba un veneno." },
+        { "speaker": "Pedro", "text": "Sabía que dirías algo así. Veinte años esperando que dijeras otra cosa... y has dicho exactamente esto." },
+        { "speaker": "Gabriel", "text": "Pedro, siéntate. Estás borracho." },
+        { "speaker": "Pedro", "text": "¿Y tú qué estás? ¿Sobrio? Llevo veinte años sobrio de ti." },
+        { "speaker": "Pedro", "text": "Todo lo que tengo delante —la deuda, la lista negra, la casa de mi suegra— empezó en una oficina donde tú escribías y yo firmaba. Y el hombre que lo hizo da discursos sobre justicia." },
+        { "speaker": null, "text": "Pedro se levantó. La silla cayó hacia atrás y el ruido llenó el bar entero." },
+        { "speaker": null, "text": "La mesa se volcó. El vaso explotó contra el suelo." },
+        { "speaker": null, "text": "No recuerdo cuánto duró. Recuerdo el rojo de la luz sobre la barra y una idea absurda, profesional, que me cruzó la cabeza como un último manotazo: que ninguna de mis causas había preparado a nadie para esto." },
+        { "speaker": null, "text": "El abogado que dedicó su carrera a defender la justicia murió en la mesa de un bar, a manos del hombre al que traicionó." },
+        { "speaker": null, "text": "La injusticia, esta vez, tampoco dejó testigos útiles." },
+        { "speaker": null, "text": "El último argumento." }
+      ],
+      "visual": [
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null }
+      ],
+      "choices": []
+    },
+    {
+      "id": "F03",
+      "title": "Una mentira más",
+      "narrative": [
+        { "speaker": "Gabriel", "text": "Puedo ayudarte, Pedro. No tienes que seguir viviendo así. Escribe una cifra, la que necesites para empezar de nuevo. Podemos dejar todo esto atrás." },
+        { "speaker": null, "text": "Alcancé la cartera antes de terminar la frase. Un cheque en blanco es la forma más elegante de decir «cállate»." },
+        { "speaker": "Pedro", "text": "..." },
+        { "speaker": "Pedro", "text": "¿Eso soy para ti? ¿Una deuda pendiente que puedes pagar?" },
+        { "speaker": "Pedro", "text": "Ni una disculpa, Gabriel. Ni un lo siento. Dinero. Como en el bufete: todo se puede poner precio." },
+        { "speaker": null, "text": "Pedro empujó el cheque de vuelta con dos dedos, sin tocarlo siquiera." },
+        { "speaker": "Pedro", "text": "Guárdatelo. Con esto te has comprado veinte años de silencio, ¿no? Pregúntate cuánto te queda." },
+        { "speaker": null, "text": "La puerta del bar se cerró con suavidad, lo cual fue peor que un portazo." },
+        { "speaker": null, "text": "El barman recogió los vasos. Alexandre ya se había ido. El cheque volvió a mi cartera con la dificultad de un papel que no quiere doblarse." },
+        { "speaker": null, "text": "Al día siguiente mi vida siguió exactamente igual. Las causas, los discursos, la beca con mi nombre. Todo funcionó." },
+        { "speaker": null, "text": "Todo, menos la costumbre nueva de mirar la puerta de los bares y pensar que un hombre delgado, con abrigo, está sentado en alguna parte, sin tocar un vaso." },
+        { "speaker": null, "text": "Una mentira más." }
+      ],
+      "visual": [
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null }
+      ],
+      "choices": []
+    },
+    {
+      "id": "F03b",
+      "title": "El precio del silencio",
+      "narrative": [
+        { "speaker": "Gabriel", "text": "Puedo ayudarte, Pedro. No tienes que seguir viviendo así. Dime una cifra, cualquiera, y esto queda atrás. Por los viejos tiempos." },
+        { "speaker": "Pedro", "text": "Por los viejos tiempos." },
+        { "speaker": null, "text": "Pedro sonrió. Fue la primera sonrisa completa de toda la noche, y me gustó menos que todas las anteriores." },
+        { "speaker": "Pedro", "text": "¿Sabes cuántas veces me he imaginado esta conversación? En el paro, en las colas, en casa de mi suegra. Y siempre terminaba igual: tú sacando un papel y yo golpeándote. Nunca me acordé de la otra opción." },
+        { "speaker": "Pedro", "text": "Acepto. Dame el cheque." },
+        { "speaker": null, "text": "No me lo esperaba. Escribí la cifra más grande que había escrito nunca, y Pedro la guardó en el bolsillo con dos dedos, como quien guarda una servilleta." },
+        { "speaker": "Pedro", "text": "Gracias, Gabriel. De verdad. Mira lo fácil que es todo cuando hay voluntad." },
+        { "speaker": null, "text": "Pedro pagó su ronda, se puso el abrigo y se detuvo en la puerta. Y entonces lo comprendí, por la manera en que no se despidió: el cheque no era un final." },
+        { "speaker": null, "text": "Dos semanas después, la cifra apareció en una noticia junto a mi nombre, una foto mía saliendo del bufete y tres líneas de texto: «El socio del año y el precio del silencio»." },
+        { "speaker": null, "text": "El cheque nunca se cobró. Se enmarcó. El colegio de abogados abrió expediente, el bufete me pidió un «reposo temporal» y mi tío dejó de decir tercera generación." },
+        { "speaker": null, "text": "Conservé el cargo. Perdí el nombre. Y aprendí que hay mentiras que no se compran: se financian." },
+        { "speaker": null, "text": "El precio del silencio." }
+      ],
+      "visual": [
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null },
+        { "background": "", "sprites": [], "sound": null, "animation": null }
+      ],
+      "choices": []
+    }
+  ]
+}
