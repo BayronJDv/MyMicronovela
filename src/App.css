@@ -387,8 +387,10 @@
 }
 
 .player__choices-back {
-  flex-basis: 100%;
+  flex: 0 0 auto;
   align-self: center;
+  padding: 10px 18px;
+  font-size: 14px;
 }
 
 .player__choices-error {
@@ -560,6 +562,33 @@
   color: var(--muted);
   border-left: 2px solid var(--accent);
   padding-left: 10px;
+}
+
+.notes__list li.is-new {
+  animation: note-unlock 1.4s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notes__list li.is-new {
+    animation: none;
+  }
+}
+
+@keyframes note-unlock {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+    background-color: color-mix(in oklab, var(--accent) 26%, transparent);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    background-color: transparent;
+  }
 }
 
 .notes__empty {

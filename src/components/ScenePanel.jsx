@@ -44,6 +44,20 @@ export default function ScenePanel({ story, scene, update, canSave, onDelete, on
       ],
     })
 
+  const duplicateLine = (index) =>
+    patchScene({
+      narrative: [
+        ...scene.narrative.slice(0, index + 1),
+        structuredClone(scene.narrative[index]),
+        ...scene.narrative.slice(index + 1),
+      ],
+      visual: [
+        ...scene.visual.slice(0, index + 1),
+        structuredClone(scene.visual[index]),
+        ...scene.visual.slice(index + 1),
+      ],
+    })
+
   const removeLine = (index) =>
     patchScene({
       narrative: scene.narrative.filter((_, i) => i !== index),
@@ -210,6 +224,14 @@ export default function ScenePanel({ story, scene, update, canSave, onDelete, on
                     onClick={() => moveLine(index, 1)}
                   >
                     ↓
+                  </button>
+                  <button
+                    type="button"
+                    className="button button--small"
+                    disabled={disabled}
+                    onClick={() => duplicateLine(index)}
+                  >
+                    Duplicar
                   </button>
                   <button type="button" className="button button--small" disabled={disabled} onClick={() => removeLine(index)}>
                     Quitar

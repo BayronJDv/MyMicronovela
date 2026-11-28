@@ -36,7 +36,7 @@ export default function Player({ story }) {
   const [notesVisible, setNotesVisible] = useState(() =>
     loadNotesVisibility(ui.notesOpenByDefault),
   )
-  const [lastNoteCount, setLastNoteCount] = useState(0)
+  const [highlightedNotes, setHighlightedNotes] = useState(() => new Set())
 
   const assetUrls = useMemo(() => collectAssetUrls(story), [story])
   const [assets, setAssets] = useState({ total: assetUrls.length, loaded: 0, failed: [] })
@@ -84,17 +84,23 @@ export default function Player({ story }) {
   const isFinal = Boolean(scene && story.endNodes.includes(scene.id))
 
   const visibleNotes = progress.unlockedNotes
+  const lastNotesRef = useRef(visibleNotes)
 
   useEffect(() => {
     saveNotesVisibility(notesVisible)
   }, [notesVisible])
 
   useEffect(() => {
-    if (visibleNotes.length > lastNoteCount) {
+    const previous = lastNotesRef.current
+    lastNotesRef.current = visibleNotes
+    const added = visibleNotes.filter((note) => !previous.includes(note))
+    if (added.length) {
       setNotesVisible(true)
-      setLastNoteCount(visibleNotes.length)
+      setHighlightedNotes(new Set(added))
+      return
     }
-  }, [visibleNotes, lastNoteCount])
+    setHighlightedNotes((current) => (current.size ? new Set() : current))
+  }, [visibleNotes])
 
   useEffect(() => {
     if (!started || !visual?.sound) return
@@ -147,6 +153,11 @@ export default function Player({ story }) {
     setError('')
   }
 
+  const closeNotes = () => {
+    setNotesVisible(false)
+    setHighlightedNotes(new Set())
+  }
+
   const restart = () => {
     progress.reset()
     setSceneId(story.startNode)
@@ -163,7 +174,12 @@ export default function Player({ story }) {
   return (
     <section className={`player${notesVisible ? ' player--with-notes' : ''}`}>
       {notesVisible && (
-        <NotesPanel notes={visibleNotes} labels={labels} onClose={() => setNotesVisible(false)} />
+        <NotesPanel
+          notes={visibleNotes}
+          labels={labels}
+          newNotes={highlightedNotes}
+          onClose={closeNotes}
+        />
       )}
 
       <div className="player__main">
@@ -171,7 +187,7 @@ export default function Player({ story }) {
           <button
             type="button"
             className="button button--small"
-            onClick={() => setNotesVisible(!notesVisible)}
+            onClick={() => (notesVisible ? closeNotes() : setNotesVisible(true))}
             aria-expanded={notesVisible}
           >
             {notesVisible ? labels.hideNotes : labels.showNotes}

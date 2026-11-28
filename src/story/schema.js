@@ -8,7 +8,7 @@ export const DEFAULT_UI = {
   labels: {
     continue: 'Continuar',
     showChoices: 'Ver opciones',
-    back: 'Volver',
+    back: 'Volver a la escena anterior',
     restart: 'Reiniciar historia',
     end: 'FIN',
     sceneEnd: 'Fin de la escena',

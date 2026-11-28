@@ -1,4 +1,4 @@
-export default function NotesPanel({ notes, labels, onClose }) {
+export default function NotesPanel({ notes, labels, newNotes, onClose }) {
   return (
     <aside className="notes" aria-label={labels.notes}>
       <header className="notes__head">
@@ -10,7 +10,9 @@ export default function NotesPanel({ notes, labels, onClose }) {
       {notes.length ? (
         <ul className="notes__list">
           {notes.map((note) => (
-            <li key={note}>{note}</li>
+            <li key={note} className={newNotes?.has(note) ? 'is-new' : undefined}>
+              {note}
+            </li>
           ))}
         </ul>
       ) : (
