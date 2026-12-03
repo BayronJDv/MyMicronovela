@@ -15,23 +15,33 @@ export function useProgress(story) {
   }, [state])
 
   const apply = useCallback(
-    (choice) => {
+    (choice, sceneTitle) => {
       const nextVariables = applyEffects(state.variables, choice.effects)
-      const nextNotes = [...new Set([...state.unlockedNotes, ...(choice.notes ?? []).filter(Boolean)])]
-      setState({ variables: nextVariables, unlockedNotes: nextNotes })
+      const knownNotes = new Set(state.unlockedNotes.map((note) => note.text))
+      const addedNotes = (choice.notes ?? [])
+        .filter((note) => note && !knownNotes.has(note))
+        .map((text) => ({ text, choice: choice.label, scene: sceneTitle }))
+      setState({
+        variables: nextVariables,
+        unlockedNotes: [...state.unlockedNotes, ...addedNotes],
+      })
       return nextVariables
     },
     [state.variables, state.unlockedNotes],
   )
 
   const restore = useCallback((snapshot) => {
-    setState({ variables: snapshot.variables, unlockedNotes: snapshot.unlockedNotes })
+    setState((current) => ({ ...current, variables: snapshot.variables }))
   }, [])
 
   const reset = useCallback(() => {
     clearProgress()
-    setState({ variables: initialVariables(story), unlockedNotes: [] })
+    setState((current) => ({ variables: initialVariables(story), unlockedNotes: current.unlockedNotes }))
   }, [story])
 
-  return { variables: state.variables, unlockedNotes: state.unlockedNotes, apply, restore, reset }
+  const clearNotes = useCallback(() => {
+    setState((current) => ({ ...current, unlockedNotes: [] }))
+  }, [])
+
+  return { variables: state.variables, unlockedNotes: state.unlockedNotes, apply, restore, reset, clearNotes }
 }

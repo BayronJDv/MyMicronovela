@@ -1,4 +1,5 @@
 export const PROGRESS_KEY = 'micronovela:progress'
+export const ENDINGS_KEY = 'micronovela:endings'
 export const NOTES_VISIBLE_KEY = 'micronovela:notes-visible'
 
 export function evaluateCondition(condition, variables) {
@@ -73,10 +74,67 @@ export function loadProgress(story) {
     const stored = raw?.variables?.[variable.name]
     if (typeof stored === 'number' && Number.isFinite(stored)) variables[variable.name] = stored
   }
-  const notes = Array.isArray(raw?.unlockedNotes)
-    ? raw.unlockedNotes.filter((note) => collectNotes(story).includes(note))
-    : []
+  const noteChoices = new Map()
+  for (const scene of Object.values(story.scenes ?? {})) {
+    for (const choice of scene.choices ?? []) {
+      for (const note of choice.notes ?? []) {
+        if (!noteChoices.has(note)) noteChoices.set(note, { choice: choice.label, scene: scene.title })
+      }
+    }
+  }
+  const unlockedNotes = Array.isArray(raw?.unlockedNotes) ? raw.unlockedNotes : []
+  const notes = unlockedNotes
+    .map((entry) => {
+      if (typeof entry === 'string') {
+        return noteChoices.has(entry) ? { text: entry, choice: '', scene: '' } : null
+      }
+      if (typeof entry?.text !== 'string' || !noteChoices.has(entry.text)) return null
+      return {
+        text: entry.text,
+        choice: typeof entry.choice === 'string' ? entry.choice : '',
+        scene: typeof entry.scene === 'string' ? entry.scene : '',
+      }
+    })
+    .filter(Boolean)
+    .filter((entry, index, all) => all.findIndex((item) => item.text === entry.text) === index)
   return { variables, unlockedNotes: notes }
+}
+
+export function loadEndings(story) {
+  try {
+    const endings = JSON.parse(localStorage.getItem(ENDINGS_KEY) ?? '[]')
+    return Array.isArray(endings) ? [...new Set(endings.filter((id) => story.endNodes.includes(id)))] : []
+  } catch {
+    return []
+  }
+}
+
+export function saveEndings(endings) {
+  try {
+    localStorage.setItem(ENDINGS_KEY, JSON.stringify(endings))
+    return true
+  } catch {
+    return false
+  }
+}
+
+export function clearCollection() {
+  try {
+    const raw = localStorage.getItem(PROGRESS_KEY)
+    if (raw) {
+      try {
+        const progress = JSON.parse(raw)
+        progress.unlockedNotes = []
+        localStorage.setItem(PROGRESS_KEY, JSON.stringify(progress))
+      } catch {
+        localStorage.removeItem(PROGRESS_KEY)
+      }
+    }
+    localStorage.removeItem(ENDINGS_KEY)
+    return true
+  } catch {
+    return false
+  }
 }
 
 export function saveProgress(state) {

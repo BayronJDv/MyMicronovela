@@ -5,6 +5,7 @@ import { isSupabaseConfigured } from './lib/supabase'
 import Auth from './components/Auth'
 import Editor from './components/Editor'
 import Player from './components/Player'
+import ConfirmDialog from './components/ConfirmDialog'
 import './App.css'
 
 const statusLabels = {
@@ -19,8 +20,17 @@ const statusLabels = {
 export default function App() {
   const [mode, setMode] = useState('play')
   const [showAuth, setShowAuth] = useState(false)
+  const [confirmModeChange, setConfirmModeChange] = useState(false)
   const { user, loading: authLoading, signIn, signOut } = useAuth()
   const { story, update, status, error, updatedAt, saveNow, reload, loadCount } = useStory(Boolean(user))
+
+  const requestModeChange = (nextMode) => {
+    if (mode === 'play' && nextMode === 'edit') {
+      setConfirmModeChange(true)
+      return
+    }
+    setMode(nextMode)
+  }
 
   const handleSignIn = async (email, password) => {
     await signIn(email, password)
@@ -49,14 +59,14 @@ export default function App() {
           <button
             type="button"
             className={mode === 'play' ? 'is-active' : ''}
-            onClick={() => setMode('play')}
+            onClick={() => requestModeChange('play')}
           >
             Jugar
           </button>
           <button
             type="button"
             className={mode === 'edit' ? 'is-active' : ''}
-            onClick={() => setMode('edit')}
+            onClick={() => requestModeChange('edit')}
           >
             Editar
           </button>
@@ -102,6 +112,21 @@ export default function App() {
           onSave={saveNow}
           onReload={reload}
           canSave={Boolean(user)}
+        />
+      )}
+
+      {confirmModeChange && (
+        <ConfirmDialog
+          title="Salir de la partida"
+          message="Si cambias a Edición, la partida actual se perderá. Al volver a Jugar, la historia comenzará desde el inicio. Tus apuntes y finales desbloqueados se conservarán."
+          acceptLabel="Ir a edición"
+          cancelLabel="Seguir jugando"
+          onAccept={() => {
+            setMode('edit')
+            setConfirmModeChange(false)
+          }}
+          onCancel={() => setConfirmModeChange(false)}
+          focusCancel
         />
       )}
 

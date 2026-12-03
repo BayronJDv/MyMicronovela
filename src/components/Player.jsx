@@ -3,11 +3,15 @@ import ConfirmDialog from './ConfirmDialog'
 import NotesPanel from './NotesPanel'
 import { useProgress } from '../story/useProgress'
 import {
+  clearCollection,
+  loadEndings,
   loadNotesVisibility,
   resolveChoiceTarget,
+  saveEndings,
   saveNotesVisibility,
 } from '../story/state'
 import { SPRITE_POSITIONS } from '../story/schema'
+import loadingTip from '../assets/loading-tip.svg'
 
 function collectAssetUrls(story) {
   const urls = new Set()
@@ -28,7 +32,7 @@ export default function Player({ story }) {
 
   const [sceneId, setSceneId] = useState(story.startNode)
   const [step, setStep] = useState(0)
-  const [history, setHistory] = useState([])
+  const [hasMadeDecision, setHasMadeDecision] = useState(false)
   const [choicesVisible, setChoicesVisible] = useState(false)
   const [pendingChoice, setPendingChoice] = useState(null)
   const [error, setError] = useState('')
@@ -37,7 +41,19 @@ export default function Player({ story }) {
     loadNotesVisibility(ui.notesOpenByDefault),
   )
   const [highlightedNotes, setHighlightedNotes] = useState(() => new Set())
+  const [unlockedEndings, setUnlockedEndings] = useState(() => loadEndings(story))
+  const [highlightedEndings, setHighlightedEndings] = useState(() => new Set())
+  const [showClearCollection, setShowClearCollection] = useState(false)
+  const [unlockNotice, setUnlockNotice] = useState('')
 
+  const endings = useMemo(() => {
+    const unlocked = new Set(unlockedEndings)
+    return story.endNodes.map((id) => {
+      const ending = story.scenes[id]
+      const background = [...(ending?.visual ?? [])].reverse().find((item) => item.background)?.background ?? ''
+      return { id, title: ending?.title ?? id, background, unlocked: unlocked.has(id) }
+    })
+  }, [story, unlockedEndings])
   const assetUrls = useMemo(() => collectAssetUrls(story), [story])
   const [assets, setAssets] = useState({ total: assetUrls.length, loaded: 0, failed: [] })
   const preloadRun = useRef(0)
@@ -70,7 +86,7 @@ export default function Player({ story }) {
     preloadAssets()
   }, [preloadAssets])
 
-  const assetsReady = assets.total === assets.loaded && assets.failed.length === 0
+  const assetsReady = assets.total === assets.loaded
 
   const progress = useProgress(story)
 
@@ -91,12 +107,23 @@ export default function Player({ story }) {
   }, [notesVisible])
 
   useEffect(() => {
+    saveEndings(unlockedEndings)
+  }, [unlockedEndings])
+
+  useEffect(() => {
+    if (!unlockNotice) return undefined
+    const timer = window.setTimeout(() => setUnlockNotice(''), 5000)
+    return () => window.clearTimeout(timer)
+  }, [unlockNotice])
+
+  useEffect(() => {
     const previous = lastNotesRef.current
     lastNotesRef.current = visibleNotes
-    const added = visibleNotes.filter((note) => !previous.includes(note))
+    const previousTexts = new Set(previous.map((note) => note.text))
+    const added = visibleNotes.filter((note) => !previousTexts.has(note.text))
     if (added.length) {
-      setNotesVisible(true)
-      setHighlightedNotes(new Set(added))
+      setHighlightedNotes(new Set(added.map((note) => note.text)))
+      setUnlockNotice((current) => `${current ? `${current}. ` : ''}Apunte desbloqueado: ${added[0].text}`)
       return
     }
     setHighlightedNotes((current) => (current.size ? new Set() : current))
@@ -119,8 +146,7 @@ export default function Player({ story }) {
   }
 
   const commitChoice = (choice) => {
-    const snapshot = { variables: progress.variables, unlockedNotes: progress.unlockedNotes }
-    const nextVariables = progress.apply(choice)
+    const nextVariables = progress.apply(choice, scene.title)
     const target = resolveChoiceTarget(choice, nextVariables)
     setPendingChoice(null)
     if (!target || !story.scenes[target]) {
@@ -128,7 +154,12 @@ export default function Player({ story }) {
       return
     }
     setError('')
-    setHistory((items) => [...items, { sceneId: scene.id, step, ...snapshot }])
+    setHasMadeDecision(true)
+    if (story.endNodes.includes(target) && !unlockedEndings.includes(target)) {
+      setUnlockedEndings((current) => [...current, target])
+      setHighlightedEndings((current) => new Set([...current, target]))
+      setUnlockNotice((current) => `${current ? `${current}. ` : ''}Final desbloqueado: ${story.scenes[target].title}`)
+    }
     setSceneId(target)
     setStep(0)
     setChoicesVisible(false)
@@ -142,29 +173,29 @@ export default function Player({ story }) {
     commitChoice(choice)
   }
 
-  const back = () => {
-    if (!history.length) return
-    const previous = history[history.length - 1]
-    setHistory(history.slice(0, -1))
-    progress.restore({ variables: previous.variables, unlockedNotes: previous.unlockedNotes })
-    setSceneId(previous.sceneId)
-    setStep(previous.step)
-    setChoicesVisible(false)
-    setError('')
-  }
-
   const closeNotes = () => {
     setNotesVisible(false)
     setHighlightedNotes(new Set())
+    setHighlightedEndings(new Set())
   }
 
   const restart = () => {
     progress.reset()
     setSceneId(story.startNode)
     setStep(0)
-    setHistory([])
+    setHasMadeDecision(false)
     setChoicesVisible(false)
     setError('')
+  }
+
+  const removeCollection = () => {
+    clearCollection()
+    progress.clearNotes()
+    setUnlockedEndings([])
+    setHighlightedNotes(new Set())
+    setHighlightedEndings(new Set())
+    setShowClearCollection(false)
+    setUnlockNotice('')
   }
 
   if (!scene) {
@@ -176,13 +207,19 @@ export default function Player({ story }) {
       {notesVisible && (
         <NotesPanel
           notes={visibleNotes}
+          endings={endings}
           labels={labels}
           newNotes={highlightedNotes}
-          onClose={closeNotes}
+          newEndings={highlightedEndings}
+          onClear={() => setShowClearCollection(true)}
         />
       )}
 
       <div className="player__main">
+        <div className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+          {unlockNotice}
+        </div>
+        {unlockNotice && <p className="player__unlock-notice" aria-hidden="true">{unlockNotice}</p>}
         <div className="player__toolbar">
           <button
             type="button"
@@ -228,11 +265,6 @@ export default function Player({ story }) {
                   <div className="player__end">
                     <p className="player__end-title">{isFinal ? labels.end : labels.sceneEnd}</p>
                     <div className="player__actions">
-                      {history.length > 0 && (
-                        <button type="button" onClick={back}>
-                          {labels.back}
-                        </button>
-                      )}
                       <button type="button" onClick={restart}>
                         {labels.restart}
                       </button>
@@ -240,11 +272,6 @@ export default function Player({ story }) {
                   </div>
                 ) : (
                   <div className="player__actions">
-                    {history.length > 0 && (
-                      <button type="button" onClick={back}>
-                        {labels.back}
-                      </button>
-                    )}
                     {!choicesVisible && (
                       <button type="button" className="player__next" onClick={advance}>
                         {atEnd ? labels.showChoices : labels.continue}
@@ -261,6 +288,16 @@ export default function Player({ story }) {
               className={`choices-band choices-band--${ui.choicesLayout}`}
               onClick={(event) => event.stopPropagation()}
             >
+              {hasMadeDecision && (
+                <p className="player__decision-note player__choices-error">
+                  Las decisiones no se pueden deshacer porque cambian variables y finales. Reinicia la historia para elegir de nuevo.
+                </p>
+              )}
+              {!hasMadeDecision && (
+                <p className="player__decision-note player__choices-error">
+                  Cada decisión es definitiva y puede cambiar el rumbo de la historia.
+                </p>
+              )}
               {choices.map((choice) => (
                 <button
                   key={choice.id}
@@ -277,46 +314,78 @@ export default function Player({ story }) {
                 </button>
               ))}
               {error && <p className="player__error player__choices-error">{error}</p>}
-              {history.length > 0 && (
-                <button type="button" className="button player__choices-back" onClick={back}>
-                  {labels.back}
-                </button>
-              )}
             </div>
           )}
 
           {!started && (
             <div className="player__gate">
               {assetsReady ? (
-                <button type="button" className="player__start" onClick={() => setStarted(true)}>
-                  Iniciar experiencia
-                </button>
-              ) : (
                 <div className="player__gate-inner">
-                  <span className="player__spinner" aria-hidden="true" />
-                  <p className="player__gate-text">
-                    {assets.failed.length
-                      ? `No se pudieron cargar ${assets.failed.length} de ${assets.total} recursos.`
-                      : `Cargando recursos… (${assets.loaded}/${assets.total})`}
-                  </p>
-                  <div className="player__gate-bar" aria-hidden="true">
-                    <span
-                      style={{
-                        width: `${assets.total ? (assets.loaded / assets.total) * 100 : 100}%`,
-                      }}
-                    />
-                  </div>
                   {assets.failed.length > 0 && (
-                    <button type="button" className="button" onClick={retryPreload}>
-                      Reintentar
-                    </button>
+                    <p className="player__gate-text" role="status">
+                      No se pudieron cargar {assets.failed.length} de {assets.total} recursos. Puedes
+                      continuar de todos modos.
+                    </p>
                   )}
+                  <button type="button" className="player__start" onClick={() => setStarted(true)}>
+                    Iniciar experiencia
+                  </button>
+                </div>
+              ) : (
+                <div className="player__gate-content">
+                  <div className="player__loading-tip">
+                    <img
+                      className="player__loading-map"
+                      src={loadingTip}
+                      alt="Diagrama: tus decisiones llevan a los apuntes y a los finales"
+                    />
+                    <p>Los apuntes reúnen hechos y preguntas de la historia. En Finales se guardan los desenlaces que descubras.</p>
+                  </div>
+                  <div className="player__gate-inner">
+                    <span className="player__spinner" aria-hidden="true" />
+                    <p className="player__gate-text" role="status">
+                      {assets.failed.length
+                        ? `No se pudieron cargar ${assets.failed.length} de ${assets.total} recursos. Cargando el resto (${assets.loaded}/${assets.total}).`
+                        : `Cargando recursos… (${assets.loaded}/${assets.total})`}
+                    </p>
+                    <div
+                      className="player__gate-bar"
+                      role="progressbar"
+                      aria-label="Carga de recursos"
+                      aria-valuemin="0"
+                      aria-valuemax={assets.total}
+                      aria-valuenow={assets.loaded}
+                    >
+                      <span
+                        style={{
+                          width: `${assets.total ? (assets.loaded / assets.total) * 100 : 100}%`,
+                        }}
+                      />
+                    </div>
+                    {assets.failed.length > 0 && (
+                      <button type="button" className="button" onClick={retryPreload}>
+                        Reintentar
+                      </button>
+                    )}
+                  </div>
                 </div>
               )}
             </div>
           )}
         </div>
       </div>
+
+      {showClearCollection && (
+        <ConfirmDialog
+          title="Borrar apuntes y finales"
+          message="Se borrarán permanentemente todos los apuntes y finales desbloqueados de este navegador. La escena actual y tus variables de historia se conservarán. Esta acción no se puede deshacer."
+          acceptLabel="Borrar colección"
+          cancelLabel="Conservar colección"
+          onAccept={removeCollection}
+          onCancel={() => setShowClearCollection(false)}
+          focusCancel
+        />
+      )}
 
       {pendingChoice && (
         <ConfirmDialog

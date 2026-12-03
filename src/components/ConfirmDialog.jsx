@@ -7,17 +7,19 @@ export default function ConfirmDialog({
   cancelLabel,
   onAccept,
   onCancel,
+  focusCancel = false,
 }) {
   const acceptRef = useRef(null)
+  const cancelRef = useRef(null)
 
   useEffect(() => {
     const onKeyDown = (event) => {
       if (event.key === 'Escape') onCancel()
     }
     window.addEventListener('keydown', onKeyDown)
-    acceptRef.current?.focus()
+    ;(focusCancel ? cancelRef.current : acceptRef.current)?.focus()
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [onCancel])
+  }, [focusCancel, onCancel])
 
   return (
     <div
@@ -31,7 +33,7 @@ export default function ConfirmDialog({
         <h2 id="confirm-title">{title}</h2>
         <p>{message}</p>
         <div className="confirm__actions">
-          <button type="button" className="button" onClick={onCancel}>
+          <button ref={cancelRef} type="button" className="button" onClick={onCancel}>
             {cancelLabel}
           </button>
           <button

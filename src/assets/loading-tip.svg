@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 120" role="img" aria-labelledby="title">
+  <title id="title">Cómo consultar apuntes y finales</title>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0 0v6l7-3z" fill="#d9a83e" />
+    </marker>
+  </defs>
+  <g fill="#403323" stroke="#d9a83e" stroke-width="2">
+    <rect x="145" y="8" width="130" height="34" rx="5" />
+    <rect x="20" y="82" width="130" height="32" rx="5" />
+    <rect x="270" y="82" width="130" height="32" rx="5" />
+  </g>
+  <g fill="none" stroke="#d9a83e" stroke-width="3" marker-end="url(#arrow)">
+    <path d="M175 44C150 66 112 68 85 84" />
+    <path d="M245 44c25 22 63 24 90 40" />
+  </g>
+  <g fill="#f4e7c5" font-family="system-ui,sans-serif" font-size="15" font-weight="700" text-anchor="middle">
+    <text x="210" y="30">Tus decisiones</text>
+    <text x="85" y="103">Apuntes</text>
+    <text x="335" y="103">Finales</text>
+  </g>
+</svg>

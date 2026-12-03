@@ -1,0 +1,2080 @@
+{
+  "version": 2,
+  "title": "Justa contradiccion",
+  "startNode": "S00",
+  "endNodes": [
+    "F01a",
+    "F01b",
+    "F02",
+    "F03",
+    "F03b"
+  ],
+  "positions": {
+    "F02": {
+      "x": 2789.3134681000242,
+      "y": -64.87830776119252
+    },
+    "F03": {
+      "x": 2779.874700131017,
+      "y": 156.2462083192245
+    },
+    "S00": {
+      "x": -1111.9994826868196,
+      "y": -23.028249018366612
+    },
+    "S01": {
+      "x": 132.1566813989555,
+      "y": -16.257136308406867
+    },
+    "F01a": {
+      "x": 2778.678915277147,
+      "y": -177.49724935235952
+    },
+    "F01b": {
+      "x": 2784.312215559063,
+      "y": -279.84228724573586
+    },
+    "F03b": {
+      "x": 2782.0575510055405,
+      "y": 46.28583869786773
+    },
+    "S02A": {
+      "x": 562.6411326873185,
+      "y": -256.7846796123911
+    },
+    "S02B": {
+      "x": 552.3438452962118,
+      "y": -16.531230940757652
+    },
+    "S02C": {
+      "x": 550,
+      "y": 215
+    },
+    "escena": {
+      "x": -593.6964585661017,
+      "y": -22.543645851627055
+    },
+    "escena-2": {
+      "x": -250.4927572867379,
+      "y": -15.832964367472169
+    },
+    "escena-3": {
+      "x": 1027.2346342896412,
+      "y": -16.86128155043552
+    },
+    "escena-4": {
+      "x": 1364.1204186360828,
+      "y": -14.999988555908203
+    },
+    "escena-5": {
+      "x": 1841.0199920987602,
+      "y": -214.07217082339895
+    },
+    "escena-6": {
+      "x": 1833.4880214118552,
+      "y": -18.199593272657758
+    },
+    "escena-7": {
+      "x": 1828.6264277256648,
+      "y": 187.010082271477
+    },
+    "escena-8": {
+      "x": 2312.3076693945304,
+      "y": -26.2060089998497
+    }
+  },
+  "ui": {
+    "labels": {
+      "continue": "Continuar ▸",
+      "showChoices": "Ver opciones",
+      "back": "Volver a la última escena",
+      "restart": "Reiniciar historia",
+      "end": "FIN",
+      "sceneEnd": "Fin de la escena",
+      "narrator": "Narrador",
+      "notes": "Apuntes",
+      "showNotes": "Ver apuntes",
+      "hideNotes": "Ocultar apuntes",
+      "noNotes": "Todavía no has anotado nada.",
+      "confirmTitle": "Confirmar decisión",
+      "confirmAccept": "Sí, continuar",
+      "confirmCancel": "Cancelar",
+      "important": "Decisión importante"
+    },
+    "showSceneTitle": true,
+    "showSpeaker": true,
+    "notesOpenByDefault": false,
+    "choicesLayout": "center",
+    "confirmDefault": "¿Seguro que quieres tomar esta decisión?"
+  },
+  "variables": [
+    {
+      "name": "res",
+      "initial": 1
+    },
+    {
+      "name": "conf",
+      "initial": 0
+    },
+    {
+      "name": "luc",
+      "initial": 0
+    }
+  ],
+  "scenes": [
+    {
+      "id": "S00",
+      "title": "S00 :Prólogo el reconocimiento",
+      "narrative": [
+        {
+          "speaker": null,
+          "text": "La felicitación llegó por correo interno a las once de la mañana: «Por su trayectoria en la defensa del interés público, el bufete nombra a Gabriel Ferrán socio del año»."
+        },
+        {
+          "speaker": null,
+          "text": "Por la noche, en la cena del bufete, mi tío levantó la copa y dijo la frase que ya era tradición: tercera generación de abogados en esta familia. Tercera generación."
+        },
+        {
+          "speaker": null,
+          "text": "La sala aplaudió. Debería haberme sentido satisfecho."
+        },
+        {
+          "speaker": null,
+          "text": "Pero pensé en Pedro. una nausea repentina me invadio. me dirigui al baño. mientras una idea me rondaba en la cabeza \"Veinte años haciendo justicia con el apellido de otros detrás\"."
+        }
+      ],
+      "visual": [
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/8ce37e01-75da-4d2f-b4d6-f97b772d6c92.png",
+          "sprites": [],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/8ce37e01-75da-4d2f-b4d6-f97b772d6c92.png",
+          "sprites": [],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/8ce37e01-75da-4d2f-b4d6-f97b772d6c92.png",
+          "sprites": [],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/8ce37e01-75da-4d2f-b4d6-f97b772d6c92.png",
+          "sprites": [],
+          "sound": null,
+          "animation": null
+        }
+      ],
+      "choices": [
+        {
+          "id": "s00-entrar",
+          "label": "Dirigirse al baño",
+          "target": "escena",
+          "important": false,
+          "confirm": null,
+          "notes": [],
+          "effects": [],
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "id": "S01",
+      "title": "S03 D01 :El bar",
+      "narrative": [
+        {
+          "speaker": "Alexandre",
+          "text": "¿Gabriel Ferrán? No... no me lo puedo creer."
+        },
+        {
+          "speaker": null,
+          "text": "Un chico de veintitantos años se me planta delante con una sonrisa de fan y una servilleta arrugada en la mano."
+        },
+        {
+          "speaker": "Alexandre",
+          "text": " Estudio Derecho. He leído el caso de las viviendas de Herrera, el del hospital... básicamente todo lo que ha salido de usted."
+        },
+        {
+          "speaker": "Alexandre",
+          "text": "Siempre digo que si llego a la mitad de abogado que es usted, ya me doy por satisfecho."
+        },
+        {
+          "speaker": null,
+          "text": "Me da un poco de vergüenza. Y un poco de algo peor, que no sé nombrar."
+        },
+        {
+          "speaker": "Alexandre",
+          "text": "¿Me deja hacerle una pregunta, solo una? Es para un trabajo."
+        },
+        {
+          "speaker": "Alexandre",
+          "text": "Después de tantos años ejerciendo... ¿qué diría que es lo más importante para un abogado? ¿La justicia, la lealtad o conseguir resultados?"
+        }
+      ],
+      "visual": [
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/33754ce1-11ac-4a9e-b697-db1c772fac26.png",
+          "sprites": [
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/737775ac-9caf-4a18-90ae-d575ec5834ab.png",
+              "position": "center"
+            }
+          ],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/33754ce1-11ac-4a9e-b697-db1c772fac26.png",
+          "sprites": [
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/a503dffd-6df2-4c9a-9a71-c90fc80038a3.png",
+              "position": "center"
+            }
+          ],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/33754ce1-11ac-4a9e-b697-db1c772fac26.png",
+          "sprites": [
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/ea3f35ac-20d6-427a-90c3-22b624754d97.png",
+              "position": "center"
+            }
+          ],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/33754ce1-11ac-4a9e-b697-db1c772fac26.png",
+          "sprites": [
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/ea3f35ac-20d6-427a-90c3-22b624754d97.png",
+              "position": "center"
+            }
+          ],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/33754ce1-11ac-4a9e-b697-db1c772fac26.png",
+          "sprites": [
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/ea3f35ac-20d6-427a-90c3-22b624754d97.png",
+              "position": "center"
+            }
+          ],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/33754ce1-11ac-4a9e-b697-db1c772fac26.png",
+          "sprites": [
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/ea3f35ac-20d6-427a-90c3-22b624754d97.png",
+              "position": "center"
+            }
+          ],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/33754ce1-11ac-4a9e-b697-db1c772fac26.png",
+          "sprites": [
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/ea3f35ac-20d6-427a-90c3-22b624754d97.png",
+              "position": "center"
+            }
+          ],
+          "sound": null,
+          "animation": null
+        }
+      ],
+      "choices": [
+        {
+          "id": "d01-justicia",
+          "label": "La justicia",
+          "target": "S02A",
+          "important": false,
+          "confirm": null,
+          "notes": [
+            "tu discurso y tus acciones van de la mano ? "
+          ],
+          "effects": [
+            {
+              "variable": "res",
+              "op": "add",
+              "value": 1
+            }
+          ],
+          "outcomes": []
+        },
+        {
+          "id": "d01-lealtad",
+          "label": "La lealtad",
+          "target": "S02B",
+          "important": false,
+          "confirm": null,
+          "notes": [
+            "siempre has sido leal ?"
+          ],
+          "effects": [
+            {
+              "variable": "res",
+              "op": "add",
+              "value": 2
+            }
+          ],
+          "outcomes": []
+        },
+        {
+          "id": "d01-resultados",
+          "label": "Conseguir resultados",
+          "target": "S02C",
+          "important": false,
+          "confirm": null,
+          "notes": [
+            "entonces el fin justifica los medios cierto ? ..."
+          ],
+          "effects": [
+            {
+              "variable": "res",
+              "op": "add",
+              "value": 2
+            }
+          ],
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "id": "S02A",
+      "title": "S03A Elejiste la justicia",
+      "narrative": [
+        {
+          "speaker": "Pedro",
+          "text": "Qué curioso escuchar eso de ti."
+        },
+        {
+          "speaker": null,
+          "text": "La voz llega desde la mesa del rincón. Amarga, pausada, sin prisa por herir. Con prisa, en cambio, por clavar."
+        }
+      ],
+      "visual": [
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/33754ce1-11ac-4a9e-b697-db1c772fac26.png",
+          "sprites": [
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/e4b7d7e0-324c-4901-a472-d4855a32c739.png",
+              "position": "right"
+            }
+          ],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/33754ce1-11ac-4a9e-b697-db1c772fac26.png",
+          "sprites": [
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/e4b7d7e0-324c-4901-a472-d4855a32c739.png",
+              "position": "center"
+            }
+          ],
+          "sound": null,
+          "animation": null
+        }
+      ],
+      "choices": [
+        {
+          "id": "S02A-choice-2066e851-50cf-4d3b-b326-d0c6928c3e00",
+          "label": "Girar la cabeza",
+          "target": "escena-3",
+          "important": false,
+          "confirm": null,
+          "effects": [],
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "id": "S02B",
+      "title": "S03B Elejiste la lealtad ",
+      "narrative": [
+        {
+          "speaker": "Pedro",
+          "text": "Supongo que algunos compañeros no cuentan dentro de esa lealtad."
+        },
+        {
+          "speaker": null,
+          "text": "La voz llega desde la mesa del rincón. Amarga, pausada, sin prisa por herir. Con prisa, en cambio, por clavar."
+        }
+      ],
+      "visual": [
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/33754ce1-11ac-4a9e-b697-db1c772fac26.png",
+          "sprites": [
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/e4b7d7e0-324c-4901-a472-d4855a32c739.png",
+              "position": "center"
+            }
+          ],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/33754ce1-11ac-4a9e-b697-db1c772fac26.png",
+          "sprites": [
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/e4b7d7e0-324c-4901-a472-d4855a32c739.png",
+              "position": "center"
+            }
+          ],
+          "sound": null,
+          "animation": null
+        }
+      ],
+      "choices": [
+        {
+          "id": "S02B-choice-df21bf16-72b4-4c81-85fc-e5f9d2b8a1eb",
+          "label": "Girar la cabeza",
+          "target": "escena-3",
+          "important": false,
+          "confirm": null,
+          "effects": [],
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "id": "S02C",
+      "title": "S03B Elejiste los resultados",
+      "narrative": [
+        {
+          "speaker": "Pedro",
+          "text": "Entonces supongo que lo mío fue un resultado necesario."
+        },
+        {
+          "speaker": null,
+          "text": "La voz llega desde la mesa del rincón. Amarga, pausada, sin prisa por herir. Con prisa, en cambio, por clavar."
+        }
+      ],
+      "visual": [
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/33754ce1-11ac-4a9e-b697-db1c772fac26.png",
+          "sprites": [
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/e4b7d7e0-324c-4901-a472-d4855a32c739.png",
+              "position": "right"
+            }
+          ],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/33754ce1-11ac-4a9e-b697-db1c772fac26.png",
+          "sprites": [
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/e4b7d7e0-324c-4901-a472-d4855a32c739.png",
+              "position": "right"
+            }
+          ],
+          "sound": null,
+          "animation": null
+        }
+      ],
+      "choices": [
+        {
+          "id": "S02C-choice-d9e72213-8ebe-44de-80be-1641134ebee5",
+          "label": "Girar la cabeza",
+          "target": "escena-3",
+          "important": false,
+          "confirm": null,
+          "effects": [],
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "id": "F01a",
+      "title": "La verdad y la redención",
+      "narrative": [
+        {
+          "speaker": "Gabriel",
+          "text": "Sí. Todas las noches. Pedro... los registros de aquella prueba los alteré yo. El informe que firmaste lo escribí yo."
+        },
+        {
+          "speaker": "Gabriel",
+          "text": "No tengo ninguna excusa. Sé que no puedo devolverte lo que perdiste, pero puedo dejar de esconder lo que hice."
+        },
+        {
+          "speaker": null,
+          "text": "Dije lo que llevaba veinte años ensayando frente al espejo de un baño. Sin la presión familiar, sin las ambiciones de un chico de veintiséis años con miedo a ser nadie. Nada de eso era un argumento. Era solo la explicación de un cobarde."
+        },
+        {
+          "speaker": "Pedro",
+          "text": "¿Y ahora qué? ¿Se supone que tengo que decirte que todo está bien?"
+        },
+        {
+          "speaker": "Gabriel",
+          "text": "No. Se supone que dejo de mentirte. Lo demás no te corresponde a ti arreglarlo."
+        },
+        {
+          "speaker": null,
+          "text": "Le dije que el bufete conserva copias de los registros originales, que mañana mismo lo comunicaría al colegio y a la fiscalía. Con mi firma y sin abogados de por medio."
+        },
+        {
+          "speaker": "Pedro",
+          "text": "Veinte años, Gabriel. Vas a destrozar veinte años de tu vida por una noche de bar."
+        },
+        {
+          "speaker": "Gabriel",
+          "text": "Vosotros destruisteis veinte años de la vuestra por mi miedo. Al menos esta parte es mía."
+        },
+        {
+          "speaker": null,
+          "text": "No nos abrazamos. Pedro pagó su ronda, la mía también, y se marchó a casa, que aún existe."
+        },
+        {
+          "speaker": null,
+          "text": "Yo me quedé hasta el amanecer, escribiendo la carta que empezaría a devolverme a mí mismo."
+        },
+        {
+          "speaker": null,
+          "text": "La verdad no compró su perdón. Compró algo más pequeño y más difícil: dejar de ser dos personas."
+        },
+        {
+          "speaker": null,
+          "text": "La verdad y la redención."
+        }
+      ],
+      "visual": [
+        {
+          "background": "",
+          "sprites": [],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "",
+          "sprites": [],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "",
+          "sprites": [],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "",
+          "sprites": [],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "",
+          "sprites": [],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "",
+          "sprites": [],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "",
+          "sprites": [],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "",
+          "sprites": [],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "",
+          "sprites": [],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "",
+          "sprites": [],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "",
+          "sprites": [],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "",
+          "sprites": [],
+          "sound": null,
+          "animation": null
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "F01b",
+      "title": "La verdad a destiempo",
+      "narrative": [
+        {
+          "speaker": "Gabriel",
+          "text": "Sí. Lo he preguntado. Todas las noches. Aquella prueba la alteré yo, Pedro. El informe lo escribí yo. Perdóname."
+        },
+        {
+          "speaker": null,
+          "text": "Lo solté de golpe, torpe, medio de un tirón. Las palabras salieron como salen las náuseas: aliviando y avergonzando a la vez."
+        },
+        {
+          "speaker": null,
+          "text": "Pedro me miró durante mucho tiempo. Más que sorpresa, había cálculo."
+        },
+        {
+          "speaker": "Pedro",
+          "text": "¿Ahora? ¿Después de veinte años, en un bar, con esa copa sin tocar, me dices esto a mí?"
+        },
+        {
+          "speaker": "Pedro",
+          "text": "No te creo, Gabriel. Y lo peor no es eso. Lo peor es que aunque sea verdad, no me importa. Si lo dijiste para aliviarte, es solo otra cosa que te haces a ti mismo. Si lo dijiste por otra cosa, no quiero saber cuál."
+        },
+        {
+          "speaker": "Gabriel",
+          "text": "Voy a denunciarlo. Mañana mismo, con los registros originales."
+        },
+        {
+          "speaker": "Pedro",
+          "text": "Claro. Y cuando salga en los periódicos, el protagonista volverás a ser tú: el abogado caído que confiesa. Hasta para hundirte, sales en la primera página."
+        },
+        {
+          "speaker": null,
+          "text": "Pedro se fue sin terminar la copa."
+        },
+        {
+          "speaker": null,
+          "text": "Presenté la denuncia al día siguiente. El bufete cayó, el apellido también, y en algún artículo mediocre alguien escribió que actué por remordimiento."
+        },
+        {
+          "speaker": null,
+          "text": "Pedro nunca me llamó."
+        },
+        {
+          "speaker": null,
+          "text": "Hice lo correcto en el peor orden posible: primero me escuché a mí, y después, demasiado tarde, intenté escucharlo a él. La verdad llegó, pero sin nadie al otro lado para recibirla."
+        },
+        {
+          "speaker": null,
+          "text": "La verdad a destiempo."
+        }
+      ],
+      "visual": [
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/a75bf433-7c9d-44b2-ada8-6175b9d15fe1.png",
+          "sprites": [],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/a75bf433-7c9d-44b2-ada8-6175b9d15fe1.png",
+          "sprites": [],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/a75bf433-7c9d-44b2-ada8-6175b9d15fe1.png",
+          "sprites": [],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/a75bf433-7c9d-44b2-ada8-6175b9d15fe1.png",
+          "sprites": [],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/a75bf433-7c9d-44b2-ada8-6175b9d15fe1.png",
+          "sprites": [],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/a75bf433-7c9d-44b2-ada8-6175b9d15fe1.png",
+          "sprites": [],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/a75bf433-7c9d-44b2-ada8-6175b9d15fe1.png",
+          "sprites": [],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/a75bf433-7c9d-44b2-ada8-6175b9d15fe1.png",
+          "sprites": [],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/a75bf433-7c9d-44b2-ada8-6175b9d15fe1.png",
+          "sprites": [],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/a75bf433-7c9d-44b2-ada8-6175b9d15fe1.png",
+          "sprites": [],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/a75bf433-7c9d-44b2-ada8-6175b9d15fe1.png",
+          "sprites": [],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/a75bf433-7c9d-44b2-ada8-6175b9d15fe1.png",
+          "sprites": [],
+          "sound": null,
+          "animation": null
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "F02",
+      "title": "El último argumento",
+      "narrative": [
+        {
+          "speaker": "Gabriel",
+          "text": "No puedes responsabilizarme de todo lo que te ha pasado. Yo también tuve que tomar decisiones difíciles. El informe no era tuyo por casualidad, Pedro: tu firma era la más conveniente para el despacho. No me culpes de aritmética."
+        },
+        {
+          "speaker": "Pedro",
+          "text": "La más conveniente."
+        },
+        {
+          "speaker": null,
+          "text": "Pedro repitió mi frase en voz baja, como quien prueba un veneno."
+        },
+        {
+          "speaker": "Pedro",
+          "text": "Sabía que dirías algo así. Veinte años esperando que dijeras otra cosa... y has dicho exactamente esto."
+        },
+        {
+          "speaker": "Gabriel",
+          "text": "Pedro, siéntate. Estás borracho."
+        },
+        {
+          "speaker": "Pedro",
+          "text": "¿Y tú qué estás? ¿Sobrio? Llevo veinte años sobrio de ti."
+        },
+        {
+          "speaker": "Pedro",
+          "text": "Todo lo que tengo delante —la deuda, la lista negra, la casa de mi suegra— empezó en una oficina donde tú escribías y yo firmaba. Y el hombre que lo hizo da discursos sobre justicia."
+        },
+        {
+          "speaker": null,
+          "text": "Pedro se levantó. La silla cayó hacia atrás y el ruido llenó el bar entero."
+        },
+        {
+          "speaker": null,
+          "text": "La mesa se volcó. El vaso explotó contra el suelo."
+        },
+        {
+          "speaker": null,
+          "text": "No recuerdo cuánto duró. Recuerdo el rojo de la luz sobre la barra y una idea absurda, profesional, que me cruzó la cabeza como un último manotazo: que ninguna de mis causas había preparado a nadie para esto."
+        },
+        {
+          "speaker": null,
+          "text": "El abogado que dedicó su carrera a defender la justicia murió en la mesa de un bar, a manos del hombre al que traicionó."
+        },
+        {
+          "speaker": null,
+          "text": "La injusticia, esta vez, tampoco dejó testigos útiles."
+        },
+        {
+          "speaker": null,
+          "text": "El último argumento."
+        }
+      ],
+      "visual": [
+        {
+          "background": "",
+          "sprites": [],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "",
+          "sprites": [],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "",
+          "sprites": [],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "",
+          "sprites": [],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "",
+          "sprites": [],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "",
+          "sprites": [],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "",
+          "sprites": [],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "",
+          "sprites": [],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "",
+          "sprites": [],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "",
+          "sprites": [],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "",
+          "sprites": [],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "",
+          "sprites": [],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "",
+          "sprites": [],
+          "sound": null,
+          "animation": null
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "F03",
+      "title": "El don",
+      "narrative": [
+        {
+          "speaker": "Gabriel",
+          "text": "No vine a comprarte el silencio, Pedro. Vine a pagarte el papel que te tocó. Sin mí, no habrías tenido ninguna historia que contar."
+        },
+        {
+          "speaker": null,
+          "text": "Pedro se marchó. Yo me quedé mirando el cheque doblado en dos sobre la mesa, esperando a que alguien viniera a recogerlo. Nadie vino."
+        },
+        {
+          "speaker": null,
+          "text": "Y entonces la idea llegó, clara como nunca en veinte años. Aquello no era culpa. Era certeza."
+        },
+        {
+          "speaker": "Gabriel",
+          "text": "Tú mismo lo dijiste esta noche: yo tenía un don. La justicia, la lealtad, los resultados... son para abogados corrientes. El don no se despilfarra en gente corriente."
+        },
+        {
+          "speaker": "Gabriel",
+          "text": "Pedro ordenaba mis carpetas. Eso era todo lo que iba a llegar a ser: un hombre que archiva la vida de otros. Yo le di una historia. Le di un papel en la mía. Nadie más habría hecho tanto por él."
+        },
+        {
+          "speaker": null,
+          "text": "Me escuché hablar y sonó perfecto. Cada frase en su sitio, cada pausa medida. Veinte años de discursos funcionando solos, sin necesidad de mí."
+        },
+        {
+          "speaker": "Gabriel",
+          "text": "Si tuve que hundir a uno, fue para sostener a cientos. A un don no se le pregunta por las cifras que gasta. Pregúntale al escultor por la piedra."
+        },
+        {
+          "speaker": null,
+          "text": "Salí a la calle con la frente alta. La noche estaba fría y la ciudad, ingrata, como siempre lo es con los grandes hombres. La soledad es el impuesto del talento."
+        },
+        {
+          "speaker": null,
+          "text": "Pedro me preguntó qué habría pasado si hubiera dicho la verdad. Y por primera vez la respuesta fue sencilla: nada. Absolutamente nada. Su verdad nunca pesó lo suficiente como para cambiar el desenlace."
+        },
+        {
+          "speaker": null,
+          "text": "A la mañana siguiente dicté una conferencia sobre responsabilidad profesional. El auditorio entero se levantó a aplaudir. Lo comprendí de inmediato: ellos también sabían reconocer el don."
+        },
+        {
+          "speaker": null,
+          "text": "Solo de vez en cuando, entre aplauso y aplauso, creía ver a un hombre delgado, con abrigo, en la última fila, sin tocar un vaso. Un hombre que nunca llegó a nada. Que nunca iba a llegar a nada."
+        },
+        {
+          "speaker": null,
+          "text": "El don."
+        }
+      ],
+      "visual": [
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/007b661e-e405-459d-83fa-04f222836393.png",
+          "sprites": [
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/4df43ff1-f6af-47b1-bcc4-7555a02e8a3c.png",
+              "position": "center"
+            }
+          ],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/007b661e-e405-459d-83fa-04f222836393.png",
+          "sprites": [
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/4df43ff1-f6af-47b1-bcc4-7555a02e8a3c.png",
+              "position": "center"
+            }
+          ],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/007b661e-e405-459d-83fa-04f222836393.png",
+          "sprites": [
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/4df43ff1-f6af-47b1-bcc4-7555a02e8a3c.png",
+              "position": "center"
+            }
+          ],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/007b661e-e405-459d-83fa-04f222836393.png",
+          "sprites": [
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/4df43ff1-f6af-47b1-bcc4-7555a02e8a3c.png",
+              "position": "center"
+            }
+          ],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/007b661e-e405-459d-83fa-04f222836393.png",
+          "sprites": [
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/4df43ff1-f6af-47b1-bcc4-7555a02e8a3c.png",
+              "position": "center"
+            }
+          ],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/007b661e-e405-459d-83fa-04f222836393.png",
+          "sprites": [
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/4df43ff1-f6af-47b1-bcc4-7555a02e8a3c.png",
+              "position": "center"
+            }
+          ],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/007b661e-e405-459d-83fa-04f222836393.png",
+          "sprites": [
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/4df43ff1-f6af-47b1-bcc4-7555a02e8a3c.png",
+              "position": "center"
+            }
+          ],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/49bbcdcf-6b7c-4233-8b7f-893f9a2a12c5.png",
+          "sprites": [],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/49bbcdcf-6b7c-4233-8b7f-893f9a2a12c5.png",
+          "sprites": [],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/49bbcdcf-6b7c-4233-8b7f-893f9a2a12c5.png",
+          "sprites": [],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/49bbcdcf-6b7c-4233-8b7f-893f9a2a12c5.png",
+          "sprites": [],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/49bbcdcf-6b7c-4233-8b7f-893f9a2a12c5.png",
+          "sprites": [],
+          "sound": null,
+          "animation": null
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "F03b",
+      "title": "El precio del silencio",
+      "narrative": [
+        {
+          "speaker": "Gabriel",
+          "text": "Puedo ayudarte, Pedro. No tienes que seguir viviendo así. Dime una cifra, cualquiera, y esto queda atrás. Por los viejos tiempos."
+        },
+        {
+          "speaker": "Pedro",
+          "text": "Por los viejos tiempos."
+        },
+        {
+          "speaker": null,
+          "text": "Pedro sonrió. Fue la primera sonrisa completa de toda la noche, y me gustó menos que todas las anteriores."
+        },
+        {
+          "speaker": "Pedro",
+          "text": "¿Sabes cuántas veces me he imaginado esta conversación? En el paro, en las colas, en casa de mi suegra. Y siempre terminaba igual: tú sacando un papel y yo golpeándote. Nunca me acordé de la otra opción."
+        },
+        {
+          "speaker": "Pedro",
+          "text": "Acepto. Dame el cheque."
+        },
+        {
+          "speaker": null,
+          "text": "No me lo esperaba. Escribí la cifra más grande que había escrito nunca, y Pedro la guardó en el bolsillo con dos dedos, como quien guarda una servilleta."
+        },
+        {
+          "speaker": "Pedro",
+          "text": "Gracias, Gabriel. De verdad. Mira lo fácil que es todo cuando hay voluntad."
+        },
+        {
+          "speaker": null,
+          "text": "Pedro pagó su ronda, se puso el abrigo y se detuvo en la puerta. Y entonces lo comprendí, por la manera en que no se despidió: el cheque no era un final."
+        },
+        {
+          "speaker": null,
+          "text": "Dos semanas después, la cifra apareció en una noticia junto a mi nombre, una foto mía saliendo del bufete y tres líneas de texto: «El socio del año y el precio del silencio»."
+        },
+        {
+          "speaker": null,
+          "text": "El cheque nunca se cobró. Se enmarcó. El colegio de abogados abrió expediente, el bufete me pidió un «reposo temporal» y mi tío dejó de decir tercera generación."
+        },
+        {
+          "speaker": null,
+          "text": "Conservé el cargo. Perdí el nombre. Y aprendí que hay mentiras que no se compran: se financian."
+        },
+        {
+          "speaker": null,
+          "text": "El precio del silencio."
+        }
+      ],
+      "visual": [
+        {
+          "background": "",
+          "sprites": [],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "",
+          "sprites": [],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "",
+          "sprites": [],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "",
+          "sprites": [],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "",
+          "sprites": [],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "",
+          "sprites": [],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "",
+          "sprites": [],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "",
+          "sprites": [],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "",
+          "sprites": [],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "",
+          "sprites": [],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "",
+          "sprites": [],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "",
+          "sprites": [],
+          "sound": null,
+          "animation": null
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "escena",
+      "title": "S01: El Baño",
+      "narrative": [
+        {
+          "speaker": null,
+          "text": "El espejo me devolvió un hombre impecable: traje azul marino, reloj de oro, ninguna mancha visible"
+        },
+        {
+          "speaker": null,
+          "text": "Pedro firmó un informe que nunca escribió. Los registros de aquella prueba antidrogas llevaban mi letra debajo de la suya."
+        },
+        {
+          "speaker": null,
+          "text": "Él perdió el empleo, los ahorros y el nombre. Yo gané esta corbata que ahora me aprieta."
+        }
+      ],
+      "visual": [
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/f1bf3743-1834-4769-88cb-e3f47e1e5c9b.png",
+          "sprites": [],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/f1bf3743-1834-4769-88cb-e3f47e1e5c9b.png",
+          "sprites": [],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/f1bf3743-1834-4769-88cb-e3f47e1e5c9b.png",
+          "sprites": [],
+          "sound": null,
+          "animation": null
+        }
+      ],
+      "choices": [
+        {
+          "id": "escena-choice-6c44cc37-1185-4b00-9df1-1492d850afb2",
+          "label": "Salir a la calle",
+          "target": "escena-2",
+          "important": false,
+          "confirm": null,
+          "notes": [
+            "Hiciste algo que te inunda de culpa"
+          ],
+          "effects": [],
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "id": "escena-2",
+      "title": "S02: La calle",
+      "narrative": [
+        {
+          "speaker": null,
+          "text": "Caminé sin rumbo hasta que reconocí el letrero: el bar de la calle Cerrada, el de los años de universidad, cuando ser abogado era una idea y no una cuenta de resultados"
+        },
+        {
+          "speaker": null,
+          "text": "Quería un trago, ruido que no me hiciera preguntas y una noche sin responsabilidades."
+        },
+        {
+          "speaker": null,
+          "text": "No llegaba buscando redención. Llegaba buscando olvidar. era el lugar indicado..."
+        }
+      ],
+      "visual": [
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/63f7baf7-af1b-4eac-9f54-f8150a33c072.png",
+          "sprites": [],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/63f7baf7-af1b-4eac-9f54-f8150a33c072.png",
+          "sprites": [],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/63f7baf7-af1b-4eac-9f54-f8150a33c072.png",
+          "sprites": [],
+          "sound": null,
+          "animation": null
+        }
+      ],
+      "choices": [
+        {
+          "id": "escena-2-choice-d721c5a0-45b8-44f0-af93-9c0f0982130d",
+          "label": "Entrar al bar",
+          "target": "S01",
+          "important": false,
+          "confirm": null,
+          "notes": [],
+          "effects": [],
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "id": "escena-3",
+      "title": "S04: El reencuentro",
+      "narrative": [
+        {
+          "speaker": "Gabriel",
+          "text": "¿... Pedro?"
+        },
+        {
+          "speaker": "Pedro",
+          "text": "Cuánto tiempo, Gabriel. O debería decir... consejero Ferrán."
+        },
+        {
+          "speaker": "Alexandre",
+          "text": "¿Se conocen?"
+        },
+        {
+          "speaker": "Gabriel",
+          "text": "Trabajamos juntos. Hace años."
+        },
+        {
+          "speaker": "Pedro",
+          "text": "Juntos. Sí. La palabra se nos queda corta, ¿no?"
+        },
+        {
+          "speaker": null,
+          "text": "Pedro gira la copa sobre la mesa sin beber. Alexandre mira la mesa, a mí y otra vez la mesa."
+        },
+        {
+          "speaker": "Gabriel",
+          "text": "Quédate, Alexandre. Es una conversación que le debo a alguien."
+        },
+        {
+          "speaker": null,
+          "text": "Pedro sonríe con la mitad de la cara."
+        }
+      ],
+      "visual": [
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/007b661e-e405-459d-83fa-04f222836393.png",
+          "sprites": [
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/4df43ff1-f6af-47b1-bcc4-7555a02e8a3c.png",
+              "position": "left"
+            }
+          ],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/007b661e-e405-459d-83fa-04f222836393.png",
+          "sprites": [
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/4df43ff1-f6af-47b1-bcc4-7555a02e8a3c.png",
+              "position": "left"
+            }
+          ],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/007b661e-e405-459d-83fa-04f222836393.png",
+          "sprites": [
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/4df43ff1-f6af-47b1-bcc4-7555a02e8a3c.png",
+              "position": "left"
+            },
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/e4b7d7e0-324c-4901-a472-d4855a32c739.png",
+              "position": "right"
+            }
+          ],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/007b661e-e405-459d-83fa-04f222836393.png",
+          "sprites": [
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/4df43ff1-f6af-47b1-bcc4-7555a02e8a3c.png",
+              "position": "left"
+            },
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/e4b7d7e0-324c-4901-a472-d4855a32c739.png",
+              "position": "right"
+            }
+          ],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/007b661e-e405-459d-83fa-04f222836393.png",
+          "sprites": [
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/4df43ff1-f6af-47b1-bcc4-7555a02e8a3c.png",
+              "position": "left"
+            },
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/e4b7d7e0-324c-4901-a472-d4855a32c739.png",
+              "position": "right"
+            }
+          ],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/007b661e-e405-459d-83fa-04f222836393.png",
+          "sprites": [
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/4df43ff1-f6af-47b1-bcc4-7555a02e8a3c.png",
+              "position": "left"
+            },
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/e4b7d7e0-324c-4901-a472-d4855a32c739.png",
+              "position": "right"
+            }
+          ],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/007b661e-e405-459d-83fa-04f222836393.png",
+          "sprites": [
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/4df43ff1-f6af-47b1-bcc4-7555a02e8a3c.png",
+              "position": "left"
+            },
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/e4b7d7e0-324c-4901-a472-d4855a32c739.png",
+              "position": "right"
+            }
+          ],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/007b661e-e405-459d-83fa-04f222836393.png",
+          "sprites": [
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/4ec3bd76-354f-4b7a-b1a3-22f18e6f5ffa.png",
+              "position": "left"
+            },
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/e4b7d7e0-324c-4901-a472-d4855a32c739.png",
+              "position": "right"
+            }
+          ],
+          "sound": null,
+          "animation": null
+        }
+      ],
+      "choices": [
+        {
+          "id": "escena-3-choice-28676d7c-ebbf-48d4-aec3-a670b9ab94e6",
+          "label": "Escuchar a Pedro",
+          "target": "escena-4",
+          "important": false,
+          "confirm": null,
+          "effects": [],
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "id": "escena-4",
+      "title": "S05 D02:  Los recuerdos",
+      "narrative": [
+        {
+          "speaker": "Pedro",
+          "text": "¿Te acuerdas de las tardes en el bufete? Los dos con becas de miseria, soñando con juicios que no existían. Yo ordenaba tus carpetas, Gabriel. Llegué a saber dónde estabas antes que tu secretaria."
+        },
+        {
+          "speaker": null,
+          "text": "Pedro habla del bufete como quien habla de un país que ya no existe."
+        },
+        {
+          "speaker": "Pedro",
+          "text": "Tú tenías un don. Lo digo en serio. Cuando hablabas del interés público, hasta yo te creía."
+        },
+        {
+          "speaker": null,
+          "text": "Alexandre, que ha entendido todo menos lo que importa, intenta romper el hielo"
+        },
+        {
+          "speaker": "Alexandre",
+          "text": "¿Otra ronda? Yo invito la siguiente."
+        }
+      ],
+      "visual": [
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/007b661e-e405-459d-83fa-04f222836393.png",
+          "sprites": [
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/e4b7d7e0-324c-4901-a472-d4855a32c739.png",
+              "position": "right"
+            },
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/58c362c4-3bf3-4fb2-a0b0-38e16e1d1af5.png",
+              "position": "left"
+            }
+          ],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/007b661e-e405-459d-83fa-04f222836393.png",
+          "sprites": [
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/4df43ff1-f6af-47b1-bcc4-7555a02e8a3c.png",
+              "position": "left"
+            },
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/e4b7d7e0-324c-4901-a472-d4855a32c739.png",
+              "position": "right"
+            }
+          ],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/007b661e-e405-459d-83fa-04f222836393.png",
+          "sprites": [
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/4df43ff1-f6af-47b1-bcc4-7555a02e8a3c.png",
+              "position": "left"
+            },
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/e4b7d7e0-324c-4901-a472-d4855a32c739.png",
+              "position": "right"
+            }
+          ],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/007b661e-e405-459d-83fa-04f222836393.png",
+          "sprites": [
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/4df43ff1-f6af-47b1-bcc4-7555a02e8a3c.png",
+              "position": "left"
+            },
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/e4b7d7e0-324c-4901-a472-d4855a32c739.png",
+              "position": "right"
+            }
+          ],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/007b661e-e405-459d-83fa-04f222836393.png",
+          "sprites": [
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/e4b7d7e0-324c-4901-a472-d4855a32c739.png",
+              "position": "center"
+            }
+          ],
+          "sound": null,
+          "animation": null
+        }
+      ],
+      "choices": [
+        {
+          "id": "escena-4-choice-823485c2-4e64-4840-adef-890600766c21",
+          "label": "Aceptar la invitacion de Alexandre",
+          "target": "escena-6",
+          "important": false,
+          "confirm": null,
+          "effects": [
+            {
+              "variable": "res",
+              "op": "add",
+              "value": 2
+            },
+            {
+              "variable": "luc",
+              "op": "set",
+              "value": 0
+            }
+          ],
+          "outcomes": []
+        },
+        {
+          "id": "escena-4-choice-dab90468-c569-485c-a5a9-e9a5057ea4dc",
+          "label": "Dejar de beber ",
+          "target": "escena-5",
+          "important": false,
+          "confirm": null,
+          "effects": [
+            {
+              "variable": "conf",
+              "op": "add",
+              "value": 1
+            },
+            {
+              "variable": "luc",
+              "op": "add",
+              "value": 1
+            }
+          ],
+          "outcomes": []
+        },
+        {
+          "id": "escena-4-choice-474875fe-c9ff-472d-8c8a-73735554f5f4",
+          "label": "Rechazar y ofrecerse a pagar ",
+          "target": "escena-7",
+          "important": false,
+          "confirm": null,
+          "effects": [
+            {
+              "variable": "res",
+              "op": "add",
+              "value": 1
+            },
+            {
+              "variable": "conf",
+              "op": "add",
+              "value": 1
+            }
+          ],
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "id": "escena-5",
+      "title": "S05A : Dejaste de beber",
+      "narrative": [
+        {
+          "speaker": "Gabriel ",
+          "text": "No. Gracias, Alexandre. Creo que... quiero escuchar esto."
+        },
+        {
+          "speaker": null,
+          "text": "Dejé el vaso sobre la mesa, vacío ya, y me quedé donde estaba. Pedro entrecerró los ojos, buscando la trampa."
+        },
+        {
+          "speaker": "Pedro",
+          "text": "Mira nada más... parece que todavía puedes escuchar a alguien sin tener que convencerlo de algo"
+        },
+        {
+          "speaker": null,
+          "text": "Alexandre bajo la tension que se cocina en el ambiente prefiere abandonar la mesa sin explicacion"
+        }
+      ],
+      "visual": [
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/007b661e-e405-459d-83fa-04f222836393.png",
+          "sprites": [
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/e4b7d7e0-324c-4901-a472-d4855a32c739.png",
+              "position": "right"
+            },
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/58c362c4-3bf3-4fb2-a0b0-38e16e1d1af5.png",
+              "position": "left"
+            }
+          ],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/007b661e-e405-459d-83fa-04f222836393.png",
+          "sprites": [
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/e4b7d7e0-324c-4901-a472-d4855a32c739.png",
+              "position": "right"
+            },
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/58c362c4-3bf3-4fb2-a0b0-38e16e1d1af5.png",
+              "position": "left"
+            }
+          ],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/007b661e-e405-459d-83fa-04f222836393.png",
+          "sprites": [
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/e4b7d7e0-324c-4901-a472-d4855a32c739.png",
+              "position": "right"
+            },
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/58c362c4-3bf3-4fb2-a0b0-38e16e1d1af5.png",
+              "position": "left"
+            }
+          ],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/007b661e-e405-459d-83fa-04f222836393.png",
+          "sprites": [
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/e4b7d7e0-324c-4901-a472-d4855a32c739.png",
+              "position": "right"
+            },
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/58c362c4-3bf3-4fb2-a0b0-38e16e1d1af5.png",
+              "position": "left"
+            }
+          ],
+          "sound": null,
+          "animation": null
+        }
+      ],
+      "choices": [
+        {
+          "id": "escena-5-choice-bf6195fc-1c7f-4d51-926b-3195a9872795",
+          "label": "Escuchar a pedro ",
+          "target": "escena-8",
+          "important": false,
+          "confirm": null,
+          "effects": [],
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "id": "escena-6",
+      "title": "S05B : Aceptaste la invitacion",
+      "narrative": [
+        {
+          "speaker": "Gabriel",
+          "text": "Sí. Otra. La que sea."
+        },
+        {
+          "speaker": null,
+          "text": "Levanté la mano hacia la barra antes de que Pedro terminara de mirarme. La conversación podía esperar otra media hora. Llevaba veinte años esperando; ¿qué más daba?"
+        },
+        {
+          "speaker": "Pedro",
+          "text": "Siempre fuiste bueno para mirar hacia otro lado cuando las cosas se complicaban."
+        },
+        {
+          "speaker": "Pedr",
+          "text": "Alexandre bajo la tension que se cocina en el ambiente prefiere abandonar la mesa sin explicacion"
+        }
+      ],
+      "visual": [
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/007b661e-e405-459d-83fa-04f222836393.png",
+          "sprites": [
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/e4b7d7e0-324c-4901-a472-d4855a32c739.png",
+              "position": "right"
+            },
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/58c362c4-3bf3-4fb2-a0b0-38e16e1d1af5.png",
+              "position": "left"
+            }
+          ],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/007b661e-e405-459d-83fa-04f222836393.png",
+          "sprites": [
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/e4b7d7e0-324c-4901-a472-d4855a32c739.png",
+              "position": "right"
+            },
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/58c362c4-3bf3-4fb2-a0b0-38e16e1d1af5.png",
+              "position": "left"
+            }
+          ],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/007b661e-e405-459d-83fa-04f222836393.png",
+          "sprites": [
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/e4b7d7e0-324c-4901-a472-d4855a32c739.png",
+              "position": "right"
+            },
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/58c362c4-3bf3-4fb2-a0b0-38e16e1d1af5.png",
+              "position": "left"
+            }
+          ],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/007b661e-e405-459d-83fa-04f222836393.png",
+          "sprites": [
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/e4b7d7e0-324c-4901-a472-d4855a32c739.png",
+              "position": "right"
+            },
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/58c362c4-3bf3-4fb2-a0b0-38e16e1d1af5.png",
+              "position": "left"
+            }
+          ],
+          "sound": null,
+          "animation": null
+        }
+      ],
+      "choices": [
+        {
+          "id": "escena-6-choice-418d4d5b-1d6a-42aa-a165-40b67bf05abe",
+          "label": "Escuchar a pedro ",
+          "target": "escena-8",
+          "important": false,
+          "confirm": null,
+          "effects": [],
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "id": "escena-7",
+      "title": "S05C : Invitaste tu en su lugar ",
+      "narrative": [
+        {
+          "speaker": "Gabriel",
+          "text": "No se te ocurra. yo invito...\nPide lo que quieras Pedro.\nsabes que mejor trae el wiskhy mas  caro que tengas"
+        },
+        {
+          "speaker": null,
+          "text": "Pedro la aceptó, pero bebió como quien firma un documento: sin gustárselo."
+        },
+        {
+          "speaker": "Pedro",
+          "text": "¿Ahora quieres invitarme algo? Antes también tenías formas bastante curiosas de conseguir lo que querías. ahora  eso no es  suficiente para tener mi silencio "
+        },
+        {
+          "speaker": null,
+          "text": "Alexandre bajo la tension que se cocina en el ambiente prefiere abandonar la mesa sin explicacion"
+        }
+      ],
+      "visual": [
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/007b661e-e405-459d-83fa-04f222836393.png",
+          "sprites": [
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/e4b7d7e0-324c-4901-a472-d4855a32c739.png",
+              "position": "right"
+            },
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/58c362c4-3bf3-4fb2-a0b0-38e16e1d1af5.png",
+              "position": "left"
+            }
+          ],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/007b661e-e405-459d-83fa-04f222836393.png",
+          "sprites": [
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/e4b7d7e0-324c-4901-a472-d4855a32c739.png",
+              "position": "right"
+            },
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/58c362c4-3bf3-4fb2-a0b0-38e16e1d1af5.png",
+              "position": "left"
+            }
+          ],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/007b661e-e405-459d-83fa-04f222836393.png",
+          "sprites": [
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/e4b7d7e0-324c-4901-a472-d4855a32c739.png",
+              "position": "right"
+            },
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/58c362c4-3bf3-4fb2-a0b0-38e16e1d1af5.png",
+              "position": "left"
+            }
+          ],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/007b661e-e405-459d-83fa-04f222836393.png",
+          "sprites": [
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/e4b7d7e0-324c-4901-a472-d4855a32c739.png",
+              "position": "right"
+            },
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/58c362c4-3bf3-4fb2-a0b0-38e16e1d1af5.png",
+              "position": "left"
+            }
+          ],
+          "sound": null,
+          "animation": null
+        }
+      ],
+      "choices": [
+        {
+          "id": "escena-7-choice-982b540d-cbf2-4afd-b42f-f4f93bee2b0a",
+          "label": "Escuchar a pedro ",
+          "target": "escena-8",
+          "important": false,
+          "confirm": null,
+          "effects": [],
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "id": "escena-8",
+      "title": "S06 D3 : El Decenlace",
+      "narrative": [
+        {
+          "speaker": "Pedro",
+          "text": "Me quedé sin ahorros en el segundo año. Sabía que había una lista negra, pero hice las cuentas: si no encontraba nada en seis meses, la hipoteca ganaba."
+        },
+        {
+          "speaker": "Pedro",
+          "text": "Mi mujer aguantó lo que pudo. Mi hija aprendió a decir que su padre estaba entre proyectos. Los niños lo aprenden rápido."
+        },
+        {
+          "speaker": "Pedro",
+          "text": "\"Y tú dando discursos. Causas sociales. Becas. Hasta saliste en el periódico defendiendo a un tipo al que despidieron con un expediente trucado. Me lo enseñó mi sobrina. Me reí. No sé si me reí."
+        },
+        {
+          "speaker": null,
+          "text": "Pedro se inclina hacia mí. El bar está casi vacío; la lámpara sobre la mesa suelta un círculo de luz que ya no alcanza para los dos."
+        },
+        {
+          "speaker": "Pedro",
+          "text": "Gabriel, tú siempre has sabido defenderte con palabras. Dime algo... ¿alguna vez te has preguntado qué habría pasado si hubieras dicho la verdad?\""
+        },
+        {
+          "speaker": null,
+          "text": "Ahí lo entendí. Pedro sabía. No sospechaba: sabía. Y esta noche, por algún motivo que quizá tampoco él entiende, ha decidido jugársela."
+        }
+      ],
+      "visual": [
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/007b661e-e405-459d-83fa-04f222836393.png",
+          "sprites": [
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/a18a9444-1761-4f61-acac-0f6de67f6ce3.png",
+              "position": "center"
+            }
+          ],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/007b661e-e405-459d-83fa-04f222836393.png",
+          "sprites": [
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/a18a9444-1761-4f61-acac-0f6de67f6ce3.png",
+              "position": "center"
+            }
+          ],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/007b661e-e405-459d-83fa-04f222836393.png",
+          "sprites": [
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/a18a9444-1761-4f61-acac-0f6de67f6ce3.png",
+              "position": "center"
+            }
+          ],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/007b661e-e405-459d-83fa-04f222836393.png",
+          "sprites": [
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/a18a9444-1761-4f61-acac-0f6de67f6ce3.png",
+              "position": "center"
+            }
+          ],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/007b661e-e405-459d-83fa-04f222836393.png",
+          "sprites": [
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/a18a9444-1761-4f61-acac-0f6de67f6ce3.png",
+              "position": "center"
+            }
+          ],
+          "sound": null,
+          "animation": null
+        },
+        {
+          "background": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/backgrounds/007b661e-e405-459d-83fa-04f222836393.png",
+          "sprites": [
+            {
+              "src": "https://ieawxpznyzukptbjvtiz.supabase.co/storage/v1/object/public/story-assets/sprites/a18a9444-1761-4f61-acac-0f6de67f6ce3.png",
+              "position": "center"
+            }
+          ],
+          "sound": null,
+          "animation": null
+        }
+      ],
+      "choices": [
+        {
+          "id": "d03-admitir",
+          "label": "Admitir la culpa",
+          "target": "F01b",
+          "important": true,
+          "confirm": null,
+          "notes": [],
+          "effects": [],
+          "outcomes": [
+            {
+              "condition": {
+                "mode": "all",
+                "rules": [
+                  {
+                    "variable": "conf",
+                    "op": ">=",
+                    "value": 1
+                  },
+                  {
+                    "variable": "luc",
+                    "op": ">=",
+                    "value": 1
+                  }
+                ]
+              },
+              "target": "F01a"
+            }
+          ]
+        },
+        {
+          "id": "d03-negar",
+          "label": "Negar los hechos",
+          "target": "F03",
+          "important": true,
+          "confirm": null,
+          "notes": [],
+          "effects": [],
+          "outcomes": [
+            {
+              "condition": {
+                "mode": "all",
+                "rules": [
+                  {
+                    "variable": "res",
+                    "op": ">=",
+                    "value": 4
+                  }
+                ]
+              },
+              "target": "F02"
+            }
+          ]
+        },
+        {
+          "id": "d03-ofrecer",
+          "label": "Ofrecer dinero a Pedro",
+          "target": "F03",
+          "important": true,
+          "confirm": null,
+          "notes": [],
+          "effects": [],
+          "outcomes": [
+            {
+              "condition": {
+                "mode": "all",
+                "rules": [
+                  {
+                    "variable": "res",
+                    "op": ">=",
+                    "value": 5
+                  }
+                ]
+              },
+              "target": "F03b"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
