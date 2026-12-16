@@ -123,7 +123,7 @@ export default function Player({ story }) {
     const added = visibleNotes.filter((note) => !previousTexts.has(note.text))
     if (added.length) {
       setHighlightedNotes(new Set(added.map((note) => note.text)))
-      setUnlockNotice((current) => `${current ? `${current}. ` : ''}Apunte desbloqueado: ${added[0].text}`)
+      setUnlockNotice((current) => `${current ? `${current}. ` : ''}Memoria o reflexión desbloqueada: ${added[0].text}`)
       return
     }
     setHighlightedNotes((current) => (current.size ? new Set() : current))
@@ -236,7 +236,7 @@ export default function Player({ story }) {
           <div className="player__toolbar">
             <button
               type="button"
-              className="button button--small"
+              className="button button--small player__notes-button"
               onClick={() => setNotesVisible(true)}
               aria-controls="notes-panel"
               aria-expanded={false}
