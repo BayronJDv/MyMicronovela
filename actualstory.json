@@ -87,7 +87,7 @@
     "labels": {
       "continue": "Continuar ▸",
       "showChoices": "Ver opciones",
-      "back": "Volver a la última escena",
+      "back": "Volver a leer",
       "restart": "Reiniciar historia",
       "end": "FIN",
       "sceneEnd": "Fin de la escena",
@@ -103,7 +103,7 @@
     },
     "showSceneTitle": true,
     "showSpeaker": true,
-    "notesOpenByDefault": false,
+    "notesOpenByDefault": true,
     "choicesLayout": "center",
     "confirmDefault": "¿Seguro que quieres tomar esta decisión?"
   },

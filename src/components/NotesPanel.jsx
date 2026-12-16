@@ -1,12 +1,25 @@
-export default function NotesPanel({ notes, endings, labels, newNotes, newEndings, onClear }) {
+export default function NotesPanel({ notes, endings, labels, newNotes, newEndings, onClear, onClose }) {
   return (
-    <aside className="notes" aria-label={labels.notes}>
+    <aside id="notes-panel" className="notes" aria-label={labels.notes}>
       <header className="notes__head">
-        <h2>{labels.notes}</h2>
-        <p className="notes__description">
-          Aquí se guardan hechos relevantes para la historia o preguntas que podríamos hacernos con tus decisiones.
-        </p>
+        <div>
+          <p className="notes__eyebrow">Diario de la historia</p>
+          <h2>{labels.notes}</h2>
+        </div>
+        <button
+          type="button"
+          className="button button--small notes__toggle"
+          onClick={onClose}
+          aria-controls="notes-panel"
+          aria-expanded="true"
+        >
+          {labels.hideNotes}
+          {notes.length ? ` (${notes.length})` : ''}
+        </button>
       </header>
+      <p className="notes__description">
+        Aquí se guardan hechos relevantes para la historia o preguntas que podríamos hacernos con tus decisiones.
+      </p>
       {notes.length ? (
         <ul className="notes__list">
           {notes.map((note) => (

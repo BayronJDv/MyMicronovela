@@ -8,7 +8,7 @@ export const DEFAULT_UI = {
   labels: {
     continue: 'Continuar',
     showChoices: 'Ver opciones',
-    back: 'Volver a la última escena',
+    back: 'Volver a leer',
     restart: 'Reiniciar historia',
     end: 'FIN',
     sceneEnd: 'Fin de la escena',
@@ -84,7 +84,7 @@ export function normalizeUi(raw) {
   for (const key of Object.keys(DEFAULT_UI.labels)) {
     labels[key] = typeof source.labels?.[key] === 'string' ? source.labels[key] : DEFAULT_UI.labels[key]
   }
-  if (['Volver', 'Volver a la escena anterior'].includes(labels.back)) {
+  if (['Volver', 'Volver a la escena anterior', 'Volver a la última escena'].includes(labels.back)) {
     labels.back = DEFAULT_UI.labels.back
   }
   return {

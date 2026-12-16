@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useAuth } from './story/useAuth'
 import { useStory } from './story/useStory'
 import { isSupabaseConfigured } from './lib/supabase'
@@ -21,6 +21,9 @@ export default function App() {
   const [mode, setMode] = useState('play')
   const [showAuth, setShowAuth] = useState(false)
   const [confirmModeChange, setConfirmModeChange] = useState(false)
+  const [modeMenuOpen, setModeMenuOpen] = useState(false)
+  const modeMenuRef = useRef(null)
+  const modeMenuButtonRef = useRef(null)
   const { user, loading: authLoading, signIn, signOut } = useAuth()
   const { story, update, status, error, updatedAt, saveNow, reload, loadCount } = useStory(Boolean(user))
 
@@ -31,6 +34,24 @@ export default function App() {
     }
     setMode(nextMode)
   }
+
+  useEffect(() => {
+    if (!modeMenuOpen) return undefined
+    const closeOnOutsideClick = (event) => {
+      if (!modeMenuRef.current?.contains(event.target)) setModeMenuOpen(false)
+    }
+    const closeOnEscape = (event) => {
+      if (event.key !== 'Escape') return
+      setModeMenuOpen(false)
+      modeMenuButtonRef.current?.focus()
+    }
+    document.addEventListener('pointerdown', closeOnOutsideClick)
+    document.addEventListener('keydown', closeOnEscape)
+    return () => {
+      document.removeEventListener('pointerdown', closeOnOutsideClick)
+      document.removeEventListener('keydown', closeOnEscape)
+    }
+  }, [modeMenuOpen])
 
   const handleSignIn = async (email, password) => {
     await signIn(email, password)
@@ -55,22 +76,42 @@ export default function App() {
           </div>
         </div>
 
-        <nav className="app__modes">
+        <div className="app__mode-menu" ref={modeMenuRef}>
           <button
+            ref={modeMenuButtonRef}
             type="button"
-            className={mode === 'play' ? 'is-active' : ''}
-            onClick={() => requestModeChange('play')}
+            className="app__mode-menu-trigger"
+            aria-label="Abrir menú de modos"
+            aria-expanded={modeMenuOpen}
+            onClick={() => setModeMenuOpen((open) => !open)}
           >
-            Jugar
+            <span aria-hidden="true">•••</span>
           </button>
-          <button
-            type="button"
-            className={mode === 'edit' ? 'is-active' : ''}
-            onClick={() => requestModeChange('edit')}
-          >
-            Editar
-          </button>
-        </nav>
+          {modeMenuOpen && (
+            <nav className="app__mode-menu-popover" aria-label="Modos de la aplicación">
+              <button
+                type="button"
+                className={mode === 'play' ? 'is-active' : ''}
+                onClick={() => {
+                  setModeMenuOpen(false)
+                  requestModeChange('play')
+                }}
+              >
+                Jugar
+              </button>
+              <button
+                type="button"
+                className={mode === 'edit' ? 'is-active' : ''}
+                onClick={() => {
+                  setModeMenuOpen(false)
+                  requestModeChange('edit')
+                }}
+              >
+                Editar
+              </button>
+            </nav>
+          )}
+        </div>
 
         <div className="app__session">
           {user ? (

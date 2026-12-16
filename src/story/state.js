@@ -1,6 +1,6 @@
 export const PROGRESS_KEY = 'micronovela:progress'
 export const ENDINGS_KEY = 'micronovela:endings'
-export const NOTES_VISIBLE_KEY = 'micronovela:notes-visible'
+export const NOTES_VISIBLE_KEY = 'micronovela:notes-visible:v2'
 
 export function evaluateCondition(condition, variables) {
   if (!condition || !Array.isArray(condition.rules) || !condition.rules.length) return true

@@ -1,5 +1,5 @@
 - Prefers laptop-first layouts that maximize the primary interactive area rather than prioritizing phone responsiveness. Confidence: 0.9
-- Prefers concise, direct action-button labels that accurately preview the actions the player will see (rather than abstract or inconsistent wording). Confidence: 0.9
+- Prefers concise, direct, context-specific action-button labels that accurately describe the distinct action available in each interface state. Confidence: 0.92
 - Prefers interface palettes with warm yellow-to-brown tones, leaning toward a dark theme. Confidence: 0.95
 - Prefers editor workflows to offer duplication for repeated content, preserving its existing configuration to avoid repetitive manual copying. Confidence: 0.88
 - Prefers graceful degradation when nonessential resources fail to load: show a warning, but let users continue rather than blocking the main experience. Confidence: 0.9
@@ -8,5 +8,6 @@
 - For branching narratives, prefers back-navigation not to silently undo decisions or corrupt story state; restrict it to dialogue review or explain clearly when it is unavailable. Confidence: 0.9
 - For narrowly scoped features, prefers lightweight dependencies if a library is needed rather than adding a heavy package for a small use case. Confidence: 0.86
 - Prefers clear explanations of the rationale behind branching logic, including why choices change variables and how thresholds lead to particular endings. Confidence: 0.9
+- Prefers contextual guidance at decision points that explains the required action and available help (such as rereading dialogue), but stays visually discreet and does not compete with or disrupt choice buttons. Confidence: 0.92
 - Prefers using loading time for lightweight contextual tips or visual guidance, while keeping essential loading progress/status visible. Confidence: 0.88
 - Prefers user-editable visual assets to live in separate asset files and be imported into components rather than embedded inline in component code. Confidence: 0.9

@@ -38,7 +38,7 @@
     },
     "showSceneTitle": true,
     "showSpeaker": true,
-    "notesOpenByDefault": false,
+    "notesOpenByDefault": true,
     "choicesLayout": "evenly",
     "confirmDefault": "¿Seguro que quieres tomar esta decisión?"
   },

@@ -32,8 +32,8 @@ export default function Player({ story }) {
 
   const [sceneId, setSceneId] = useState(story.startNode)
   const [step, setStep] = useState(0)
-  const [hasMadeDecision, setHasMadeDecision] = useState(false)
   const [choicesVisible, setChoicesVisible] = useState(false)
+  const [reviewingChoices, setReviewingChoices] = useState(false)
   const [pendingChoice, setPendingChoice] = useState(null)
   const [error, setError] = useState('')
   const [started, setStarted] = useState(false)
@@ -143,6 +143,17 @@ export default function Player({ story }) {
       return
     }
     setChoicesVisible(true)
+    setReviewingChoices(false)
+  }
+
+  const reviewDialogue = () => {
+    setStep(Math.max(lastStep, 0))
+    setReviewingChoices(true)
+    setChoicesVisible(false)
+  }
+
+  const goBackDialogue = () => {
+    if (step > 0) setStep(step - 1)
   }
 
   const commitChoice = (choice) => {
@@ -154,7 +165,6 @@ export default function Player({ story }) {
       return
     }
     setError('')
-    setHasMadeDecision(true)
     if (story.endNodes.includes(target) && !unlockedEndings.includes(target)) {
       setUnlockedEndings((current) => [...current, target])
       setHighlightedEndings((current) => new Set([...current, target]))
@@ -163,6 +173,7 @@ export default function Player({ story }) {
     setSceneId(target)
     setStep(0)
     setChoicesVisible(false)
+    setReviewingChoices(false)
   }
 
   const requestChoice = (choice) => {
@@ -183,8 +194,8 @@ export default function Player({ story }) {
     progress.reset()
     setSceneId(story.startNode)
     setStep(0)
-    setHasMadeDecision(false)
     setChoicesVisible(false)
+    setReviewingChoices(false)
     setError('')
   }
 
@@ -212,6 +223,7 @@ export default function Player({ story }) {
           newNotes={highlightedNotes}
           newEndings={highlightedEndings}
           onClear={() => setShowClearCollection(true)}
+          onClose={closeNotes}
         />
       )}
 
@@ -220,17 +232,20 @@ export default function Player({ story }) {
           {unlockNotice}
         </div>
         {unlockNotice && <p className="player__unlock-notice" aria-hidden="true">{unlockNotice}</p>}
-        <div className="player__toolbar">
-          <button
-            type="button"
-            className="button button--small"
-            onClick={() => (notesVisible ? closeNotes() : setNotesVisible(true))}
-            aria-expanded={notesVisible}
-          >
-            {notesVisible ? labels.hideNotes : labels.showNotes}
-            {visibleNotes.length ? ` (${visibleNotes.length})` : ''}
-          </button>
-        </div>
+        {!notesVisible && (
+          <div className="player__toolbar">
+            <button
+              type="button"
+              className="button button--small"
+              onClick={() => setNotesVisible(true)}
+              aria-controls="notes-panel"
+              aria-expanded={false}
+            >
+              {labels.showNotes}
+              {visibleNotes.length ? ` (${visibleNotes.length})` : ''}
+            </button>
+          </div>
+        )}
 
         <div
           className={`player__stage${visual?.animation ? ` anim-${visual.animation}` : ''}`}
@@ -272,6 +287,11 @@ export default function Player({ story }) {
                   </div>
                 ) : (
                   <div className="player__actions">
+                    {reviewingChoices && step > 0 && (
+                      <button type="button" onClick={goBackDialogue}>
+                        {labels.back}
+                      </button>
+                    )}
                     {!choicesVisible && (
                       <button type="button" className="player__next" onClick={advance}>
                         {atEnd ? labels.showChoices : labels.continue}
@@ -284,35 +304,30 @@ export default function Player({ story }) {
           )}
 
           {started && choicesVisible && hasChoices && (
-            <div
-              className={`choices-band choices-band--${ui.choicesLayout}`}
-              onClick={(event) => event.stopPropagation()}
-            >
-              {hasMadeDecision && (
-                <p className="player__decision-note player__choices-error">
-                  Las decisiones no se pueden deshacer porque cambian variables y finales. Reinicia la historia para elegir de nuevo.
-                </p>
-              )}
-              {!hasMadeDecision && (
-                <p className="player__decision-note player__choices-error">
-                  Cada decisión es definitiva y puede cambiar el rumbo de la historia.
-                </p>
-              )}
-              {choices.map((choice) => (
-                <button
-                  key={choice.id}
-                  type="button"
-                  className={`choice-button${choice.important ? ' is-important' : ''}`}
-                  onClick={() => requestChoice(choice)}
-                >
-                  {choice.important && (
-                    <span className="choice-button__mark" title={labels.important} aria-hidden="true">
-                      !
-                    </span>
-                  )}
-                  {choice.label}
+            <div className="choices-band" onClick={(event) => event.stopPropagation()}>
+              <div className="choices-band__intro">
+                <p>Elige una opción. Puedes volver a leer el diálogo antes de decidir.</p>
+                <button type="button" onClick={reviewDialogue}>
+                  {labels.back}
                 </button>
-              ))}
+              </div>
+              <div className={`choices-band__options choices-band__options--${ui.choicesLayout}`}>
+                {choices.map((choice) => (
+                  <button
+                    key={choice.id}
+                    type="button"
+                    className={`choice-button${choice.important ? ' is-important' : ''}`}
+                    onClick={() => requestChoice(choice)}
+                  >
+                    {choice.important && (
+                      <span className="choice-button__mark" title={labels.important} aria-hidden="true">
+                        !
+                      </span>
+                    )}
+                    {choice.label}
+                  </button>
+                ))}
+              </div>
               {error && <p className="player__error player__choices-error">{error}</p>}
             </div>
           )}
